@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인사노무도우미 | 대한세무법인</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../css/daehan-brand.css">
+<link rel="stylesheet" href="css/labor.css">
+<style>
+  .lb-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .lb-cards a { text-decoration: none; color: inherit; }
+  .lb-cards .dh-card { height: 100%; margin: 0; transition: transform .2s, box-shadow .2s; }
+  .lb-cards a:hover .dh-card { transform: translateY(-3px); }
+  .lb-cards h2 { margin: 0 0 8px; color: var(--dh-brand-900); font-size: 1.2rem; }
+  .lb-cards ul { margin: 8px 0 0; padding-left: 18px; font-size: .92rem; color: var(--dh-muted); }
+  .lb-cards .go { display: inline-block; margin-top: 12px; font-weight: 800; color: var(--dh-brand); }
+</style>
+</head>
+<body>
+<header class="dh-header">
+  <div class="dh-wrap">
+    <span class="dh-brandline">👔 대한세무법인</span>
+    <h1>인사노무도우미</h1>
+    <p class="dh-lead">급여 계산부터 근로계약서·취업규칙까지. 2026년 12월 기준 근로기준법과 최저임금(2026년 10,320원 · 2027년 10,700원)을 반영했습니다.</p>
+  </div>
+  <svg class="dh-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w1" d="M0,26 C280,54 560,0 860,22 C1120,42 1300,12 1440,30 L1440,54 L0,54 Z"></path>
+    <path class="w2" d="M0,40 C300,16 600,58 900,38 C1140,22 1300,46 1440,34 L1440,54 L0,54 Z"></path>
+  </svg>
+</header>
+<main class="dh-wrap dh-main">
+  <nav class="lb-toolnav"><a href="../index.html">← 대한세무법인 도구 모음</a></nav>
+  <div class="lb-cards">
+    <a href="calculator.html"><div class="dh-card">
+      <h2>🧮 임금·수당 계산기</h2>
+      <p>숫자 옆 ?를 누르면 왜 그 숫자인지 설명합니다.</p>
+      <ul><li>통상임금·통상시급 (209시간의 정체)</li><li>월급↔시급, 최저임금 위반 체크</li><li>연장·야간·휴일 가산수당 (주간 근무표)</li><li>주휴수당</li><li>연차 발생·미사용수당·사용촉진 일정</li></ul>
+      <span class="go">계산하기 →</span></div></a>
+    <a href="contract.html"><div class="dh-card">
+      <h2>📝 근로계약서</h2>
+      <p>5인 이상/미만, 정규직·기간제·단시간에 맞춰 조항이 바뀝니다.</p>
+      <ul><li>법정 필수 기재사항 자동 포함</li><li>최저임금·휴게·근로시간 경고</li><li>인쇄(PDF) · 워드(DOCX)</li></ul>
+      <span class="go">작성하기 →</span></div></a>
+    <a href="rules.html"><div class="dh-card">
+      <h2>📘 간이 취업규칙</h2>
+      <p>근로기준법 §93 필수사항만 담은 담백한 취업규칙.</p>
+      <ul><li>휴일대체·보상휴가·연차 사용촉진 선택</li><li>의견청취서·불이익변경 동의서·근로자대표 서면합의서</li><li>10인 이상 신고 안내</li></ul>
+      <span class="go">만들기 →</span></div></a>
+  </div>
+  <p class="lb-disclaimer"></p>
+</main>
+<script src="js/rules.js"></script>
+<script src="js/common.js"></script>
+</body>
+</html>

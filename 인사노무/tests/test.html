@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><title>노무 계산 검증</title>
+<style>body{font-family:'Malgun Gothic',sans-serif;padding:20px}td,th{border:1px solid #ccc;padding:4px 8px}table{border-collapse:collapse}.f{background:#fdd}</style></head>
+<body><h1>노무 계산 검증 케이스</h1><div id="sum"></div><table id="t"><tr><th>번호</th><th>내용</th><th>기대</th><th>결과</th><th></th></tr></table>
+<script src="../js/rules.js"></script><script src="../js/calc.js"></script><script src="../js/leave.js"></script><script src="calc.test.js"></script>
+<script>
+var r=window.LABOR_TEST_RESULTS,t=document.getElementById('t'),ok=0;
+r.forEach(function(x){if(x.pass)ok++;t.insertAdjacentHTML('beforeend','<tr class="'+(x.pass?'':'f')+'"><td>'+x.id+'</td><td>'+x.name+'</td><td>'+x.expected+'</td><td>'+x.got+'</td><td>'+(x.pass?'✅':'❌')+'</td></tr>');});
+document.getElementById('sum').textContent=ok+' / '+r.length+' 통과';
+</script></body></html>

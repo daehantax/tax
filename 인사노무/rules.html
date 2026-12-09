@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>간이 취업규칙 생성기 | 대한세무법인 인사노무도우미</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../css/daehan-brand.css">
+<link rel="stylesheet" href="css/labor.css">
+</head>
+<body class="lb-doc-mode">
+
+<header class="dh-header">
+  <div class="dh-wrap">
+    <span class="dh-brandline">👔 대한세무법인 · 인사노무도우미</span>
+    <h1>간이 취업규칙 생성기</h1>
+    <p class="dh-lead">근로기준법 §93 필수 기재사항만 담은 담백한 취업규칙과 의견청취서·동의서·근로자대표 서면합의서를 함께 만듭니다.</p>
+  </div>
+  <svg class="dh-wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w1" d="M0,26 C280,54 560,0 860,22 C1120,42 1300,12 1440,30 L1440,54 L0,54 Z"></path>
+    <path class="w2" d="M0,40 C300,16 600,58 900,38 C1140,22 1300,46 1440,34 L1440,54 L0,54 Z"></path>
+  </svg>
+</header>
+
+<main class="dh-wrap dh-main">
+  <nav class="lb-toolnav">
+    <a href="index.html">← 인사노무도우미</a>
+    <a href="calculator.html">임금·수당 계산기</a>
+    <a href="contract.html">근로계약서</a>
+    <a href="rules.html" class="on">간이 취업규칙</a>
+  </nav>
+
+  <div class="lb-settings">
+    <div class="grp"><span data-help="headcount">사업장 규모</span>
+      <div class="lb-seg" data-setting="size"><button data-value="large">상시 5인 이상</button><button data-value="small">5인 미만</button></div>
+    </div>
+    <div class="grp"><span>상시근로자 수</span><input id="r-head" class="lb-input num" type="number" min="1" value="6" style="width:80px"><span>명</span></div>
+  </div>
+
+  <div id="r-duty"></div>
+
+  <section class="dh-card lb-input-card">
+    <div class="lb-split">
+      <div>
+        <h2 class="lb-card-title">기본 정보</h2>
+        <div class="lb-row"><label>회사명</label><input id="r-company" placeholder="예: 대한세무법인"></div>
+        <div class="lb-row"><label>시업 ~ 종업</label><div class="unit"><input id="r-st" type="time" value="09:00"><span>~</span><input id="r-et" type="time" value="18:00"></div></div>
+        <div class="lb-row"><label>휴게시간</label><div class="unit"><input id="r-bs" type="time" value="12:00"><span>~</span><input id="r-be" type="time" value="13:00"></div></div>
+        <div class="lb-row"><label>주휴일</label><select id="r-holiday"><option>일요일</option><option>토요일</option></select></div>
+        <div class="lb-row"><label>토요일</label><select id="r-sat"><option value="off">무급휴무일</option><option value="paid">일부 유급(약정)</option></select></div>
+        <div class="lb-row"><label>임금 지급일</label><div class="unit"><span>매월</span><input id="r-payday" class="num" type="number" min="1" max="31" value="25"><span>일</span></div></div>
+        <div class="lb-row"><label>임금 마감</label><div class="unit"><span>매월</span><input id="r-cutoff" class="num" type="number" min="1" max="31" value="1"><span>일 ~ 말일</span></div></div>
+        <div class="lb-row"><label>퇴직급여</label><select id="r-retire"><option value="severance">퇴직금</option><option value="db">확정급여형(DB) 퇴직연금</option><option value="dc">확정기여형(DC) 퇴직연금</option></select></div>
+        <div class="lb-row"><label>가족수당</label><input id="r-family" placeholder="없으면 비워 두세요. 예: 배우자 5만원, 자녀 1인당 3만원"></div>
+        <div class="lb-row"><label>시행일</label><input id="r-date" type="date"></div>
+      </div>
+      <div>
+        <h2 class="lb-card-title">선택 조항</h2>
+        <label class="lb-check"><input type="checkbox" id="o-prob" checked> 수습기간(3개월)</label>
+        <label class="lb-check"><input type="checkbox" id="o-break4" checked> 4시간 근무 시 휴게 생략 청구 (2026.12.10 시행) <span data-help="break"></span></label>
+        <label class="lb-check"><input type="checkbox" id="o-subst" checked> 휴일대체 <span data-help="substitution"></span></label>
+        <label class="lb-check"><input type="checkbox" id="o-comp"> 보상휴가제 (근로자대표 서면합의 필요)</label>
+        <label class="lb-check"><input type="checkbox" id="o-promo" checked> 연차 사용촉진 <span data-help="unusedLeavePay"></span></label>
+        <label class="lb-check"><input type="checkbox" id="o-fiscal"> 연차 회계연도(1.1) 기준 운영</label>
+        <label class="lb-check"><input type="checkbox" id="o-hourly" checked> 시간 단위 연차 (2027.6.10 시행)</label>
+        <label class="lb-check"><input type="checkbox" id="o-fixedot"> 고정연장수당</label>
+        <label class="lb-check"><input type="checkbox" id="o-family"> 경조휴가</label>
+
+        <h2 class="lb-card-title" style="margin-top:16px">함께 만들 서식</h2>
+        <label class="lb-check"><input type="checkbox" id="a-opinion" checked> 의견 청취서 (작성·변경 시 필수)</label>
+        <label class="lb-check"><input type="checkbox" id="a-consent"> 불이익 변경 동의서 (불리하게 바꿀 때)</label>
+        <label class="lb-check"><input type="checkbox" id="a-agree"> 근로자대표 서면합의서 (공휴일 대체·보상휴가)</label>
+        <label class="lb-check"><input type="checkbox" id="a-report"> 취업규칙 신고 안내 (10인 이상)</label>
+        <div class="lb-row" id="row-change"><label>변경 내용</label><textarea id="r-change" class="lb-input" rows="3" placeholder="동의서용: 변경 전 → 변경 후 (한 줄에 하나)"></textarea></div>
+      </div>
+    </div>
+    <div class="lb-actions">
+      <button class="dh-btn" type="button" onclick="window.print()">인쇄 / PDF 저장</button>
+      <button class="dh-btn dh-btn-ghost" type="button" id="r-docx">워드(DOCX) 다운로드</button>
+    </div>
+    <p class="lb-hint">한글(HWP)에서 열기: 한글 프로그램에서 DOCX 파일을 열면 됩니다. 구글 문서: 구글 드라이브에 올린 뒤 「Google 문서로 열기」를 누르세요.</p>
+  </section>
+
+  <section class="dh-card">
+    <div class="lb-paper" id="paper"></div>
+  </section>
+
+  <p class="lb-disclaimer"></p>
+</main>
+
+<script src="vendor/docx-9.16.2.iife.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/help.js"></script>
+<script src="js/common.js"></script>
+<script src="js/docmodel.js"></script>
+<script src="js/rules-doc.js"></script>
+</body>
+</html>
