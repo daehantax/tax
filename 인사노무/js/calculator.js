@@ -61,7 +61,7 @@
 
   function calcWage() {
     readItems();
-    var days = P($('w-days').value) || 5, hrs = P($('w-hours').value), extra = P($('w-extra').value);
+    var days = P($('w-days').value) || 5, hrs = P($('w-hours').value), extra = 0;
     var weekly = Math.min(40, days * hrs);
     var mb = C.monthlyBaseHours({ weeklyHours: weekly, extraPaidHours: extra });
     var mo = C.monthlyOrdinaryWage(wageItems);
@@ -93,7 +93,7 @@
   }
 
   function initWage() {
-    persist(['w-days', 'w-hours', 'w-extra']);
+    persist(['w-days', 'w-hours']);
     var sel = $('w-preset');
     PRESETS.forEach(function (p) { sel.insertAdjacentHTML('beforeend', '<option value="' + p[0] + '">' + p[0] + (p[1] ? '' : ' (통상임금 제외)') + '</option>'); });
     sel.addEventListener('change', function () {
@@ -107,7 +107,7 @@
       var d = e.target.closest('[data-del]'); if (!d) return;
       readItems(); wageItems.splice(Number(d.dataset.del), 1); renderItems(); calcWage();
     });
-    ['w-days', 'w-hours', 'w-extra'].forEach(function (id) { $(id).addEventListener('input', calcWage); });
+    ['w-days', 'w-hours'].forEach(function (id) { $(id).addEventListener('input', calcWage); });
     renderItems();
   }
 
@@ -115,7 +115,7 @@
   // ② 월급↔시급 · 최저임금
   // =========================================================
   function calcMin() {
-    var mb = C.monthlyBaseHours({ weeklyHours: P($('m-week').value), extraPaidHours: P($('m-extra').value) });
+    var mb = C.monthlyBaseHours({ weeklyHours: P($('m-week').value), extraPaidHours: 0 });
     $('m-r-hours').innerHTML = mb.hours + '<small> 시간</small>';
     var h = P($('m-hourly').value), m = P($('m-monthly').value);
     $('m-r-monthly').innerHTML = h ? won(C.hourlyToMonthly(h, mb.hours)) + '<small> 원</small>' : '-';
@@ -140,8 +140,8 @@
     $('mw-result').innerHTML = out; after($('mw-result'));
   }
   function initMin() {
-    persist(['m-week', 'm-extra', 'm-hourly', 'm-monthly', 'mw-base', 'mw-fixed', 'mw-bonus', 'mw-welfare', 'mw-prob']);
-    ['m-week', 'm-extra', 'm-hourly', 'm-monthly', 'mw-base', 'mw-fixed', 'mw-bonus', 'mw-welfare', 'mw-prob'].forEach(function (id) { $(id).addEventListener('input', calcMin); $(id).addEventListener('change', calcMin); });
+    persist(['m-week', 'm-hourly', 'm-monthly', 'mw-base', 'mw-fixed', 'mw-bonus', 'mw-welfare', 'mw-prob']);
+    ['m-week', 'm-hourly', 'm-monthly', 'mw-base', 'mw-fixed', 'mw-bonus', 'mw-welfare', 'mw-prob'].forEach(function (id) { $(id).addEventListener('input', calcMin); $(id).addEventListener('change', calcMin); });
     $('m-fillmin').addEventListener('click', function () { $('m-hourly').value = won(minWage()); U.save('f:m-hourly', $('m-hourly').value); calcMin(); });
   }
 
