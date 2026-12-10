@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var P = U.parseNum, won = U.won;
   var FIELDS = ['c-company', 'c-ceo', 'c-addr', 'c-phone', 'c-name', 'c-birth', 'c-eaddr', 'c-ephone', 'c-start', 'c-end', 'c-place', 'c-job',
-    'c-prob', 'c-prob90', 'c-st', 'c-et', 'c-bs', 'c-be', 'c-wd', 'c-wdn', 'c-holiday', 'c-sat', 'c-sathours', 'c-paytype', 'c-pay', 'c-allow',
+    'c-prob', 'c-prob90', 'c-st', 'c-et', 'c-bs', 'c-be', 'c-wd', 'c-wdn', 'c-holiday', 'c-sat', 'c-paytype', 'c-pay', 'c-allow',
     'c-fixedot', 'c-fixedoth', 'c-fixedota', 'c-bonus', 'c-payday', 'c-paymethod', 'c-ins1', 'c-ins2', 'c-ins3', 'c-ins4', 'c-etc', 'c-date'];
   var type = U.load('c-type', 'regular');
   var DAYS = ['월', '화', '수', '목', '금', '토', '일'];
@@ -35,7 +35,7 @@
     }
     var d = dailyHours(); if (!d) return 0;
     var n = P(v('c-wdn')) || 5;
-    return d.work * n + (v('c-sat') === 'work' ? 0 : 0);
+    return d.work * n;
   }
 
   // ---------- 문서 만들기 ----------
@@ -71,7 +71,7 @@
 
     // 5. 근무일/휴일
     var sat = v('c-sat');
-    var satText = sat === 'off' ? '토요일은 무급휴무일로 한다.' : (sat === 'paid' ? '토요일은 휴무일로 하되 ' + v('c-sathours') + '시간을 유급으로 한다.' : '');
+    var satText = sat === 'work' ? '' : '토요일은 무급휴무일로 한다.';
     var holi = ['주휴일 : 매주 ' + v('c-holiday')];
     if (type !== 'part') holi.unshift('근무일 : 매주 ' + (P(v('c-wdn')) || 5) + '일(' + blank(v('c-wd'), 8) + ') 근무');
     if (satText) holi.push(satText);
@@ -135,7 +135,7 @@
       var pt2 = v('c-paytype');
       if (pt2 === '시급' && pay < minH) w.push('시급 ' + won(pay) + '원이 ' + U.settings.year + '년 최저시급 ' + won(minH) + '원보다 적습니다.');
       if (pt2 === '월급') {
-        var mb = C.monthlyBaseHours({ weeklyHours: Math.min(40, wh || 40), extraPaidHours: v('c-sat') === 'paid' ? P(v('c-sathours')) : 0 });
+        var mb = C.monthlyBaseHours({ weeklyHours: Math.min(40, wh || 40), extraPaidHours: 0 });
         var hEq = (pay + allowSum) / mb.hours;
         if (hEq + 1e-9 < minH) w.push('월급(기본급+제수당) ' + won(pay + allowSum) + '원 ÷ ' + mb.hours + '시간 = 시간당 ' + won(Math.floor(hEq)) + '원으로 ' + U.settings.year + '년 최저시급 ' + won(minH) + '원보다 적습니다. 월 ' + won(Math.ceil(minH * mb.hours)) + '원 이상이어야 합니다.');
       }
@@ -155,7 +155,6 @@
     $('row-end').style.display = type === 'fixed' ? '' : 'none';
     $('ft-time').style.display = type === 'part' ? 'none' : '';
     $('pt-time').style.display = type === 'part' ? '' : 'none';
-    $('row-sathours').style.display = v('c-sat') === 'paid' ? '' : 'none';
     $('row-fixedot').style.display = v('c-fixedot') ? '' : 'none';
     $('row-prob90').style.display = P(v('c-prob')) > 0 ? '' : 'none';
     $('c-type').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === type); });
@@ -172,6 +171,7 @@
       el.addEventListener('input', h); el.addEventListener('change', h);
     });
     if (!$('c-date').value) $('c-date').value = U.today();
+    if (!$('c-sat').value) $('c-sat').value = 'off';   // 예전에 저장된 '일부 유급' 값은 무급휴무일로
     renderPT();
     $('pt-table').addEventListener('input', function (e) {
       var tr = e.target.closest('tr'); if (!tr) return;

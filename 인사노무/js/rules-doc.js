@@ -5,7 +5,7 @@
 (function () {
   var U = window.LaborUI, D = window.LaborDoc;
   var $ = function (id) { return document.getElementById(id); };
-  var FIELDS = ['r-head', 'r-company', 'r-st', 'r-et', 'r-bs', 'r-be', 'r-holiday', 'r-sat', 'r-payday', 'r-cutoff', 'r-retire', 'r-family', 'r-date',
+  var FIELDS = ['r-head', 'r-company', 'r-st', 'r-et', 'r-bs', 'r-be', 'r-holiday', 'r-payday', 'r-cutoff', 'r-retire', 'r-family', 'r-date',
     'o-prob', 'o-break4', 'o-subst', 'o-comp', 'o-promo', 'o-fiscal', 'o-hourly', 'o-fixedot', 'o-family',
     'a-opinion', 'a-consent', 'a-agree', 'a-report', 'r-change'];
   function v(id) { var el = $(id); return el.type === 'checkbox' ? el.checked : el.value.trim(); }
@@ -45,7 +45,7 @@
     var hol = ['1주 동안 소정근로일을 개근한 근로자에게는 매주 ' + v('r-holiday') + '을 유급 주휴일로 부여한다.'];
     if (big) hol.push('「관공서의 공휴일에 관한 규정」에 따른 공휴일 및 대체공휴일과 노동절은 유급휴일로 한다.');
     else hol.push('노동절은 유급휴일로 한다.');
-    hol.push(v('r-sat') === 'off' ? '토요일은 무급휴무일로 한다.' : '토요일은 휴무일로 하되, 근로계약으로 정한 시간은 유급으로 한다.');
+    hol.push('토요일은 무급휴무일로 한다.');
     A('유급휴일', hol);
     if (v('o-subst')) {
       var s = ['회사는 업무상 필요한 경우 주휴일을 근로일로 하고 다른 근로일을 주휴일로 대체할 수 있다. 이 경우 늦어도 24시간 전까지 근로자에게 대체되는 휴일을 특정하여 알린다.'];
