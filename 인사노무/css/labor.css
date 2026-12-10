@@ -10,8 +10,8 @@
   border-radius: var(--dh-radius); box-shadow: var(--dh-shadow-sm);
 }
 .lb-settings .grp { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
-.lb-settings .grp > span { font-weight: 700; color: var(--dh-brand-700); }
-.lb-seg { display: inline-flex; border: 1.5px solid var(--dh-line); border-radius: 999px; overflow: hidden; }
+.lb-settings .grp > span { font-weight: 700; color: #47606f; }
+.lb-seg { display: inline-flex; border: 1px solid #d3dae1; border-radius: 999px; overflow: hidden; }
 .lb-seg button {
   border: 0; background: #fff; padding: 7px 14px; font: inherit; font-size: .9rem; cursor: pointer; color: var(--dh-muted);
 }
@@ -21,7 +21,7 @@
 .lb-toolnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 .lb-toolnav a {
   padding: 8px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .92rem;
-  color: var(--dh-brand); background: #fff; border: 1.5px solid var(--dh-line);
+  color: var(--dh-brand); background: #fff; border: 1px solid var(--dh-line);
 }
 .lb-toolnav a.on { color: #fff; background: var(--dh-brand); border-color: var(--dh-brand); }
 
@@ -46,9 +46,9 @@
 .lb-row > label { font-size: .9rem; font-weight: 700; color: var(--dh-brand-700); }
 .lb-row input, .lb-row select, .lb-input {
   width: 100%; padding: 9px 12px; font: inherit; font-size: .98rem; color: var(--dh-text);
-  background: #fbfdff; border: 1.5px solid var(--dh-line); border-radius: 10px;
+  background: #fbfdff; border: 1px solid #d3dae1; border-radius: 10px;
 }
-.lb-row input:focus, .lb-row select:focus, .lb-input:focus { outline: none; border-color: var(--dh-aqua); box-shadow: 0 0 0 3px rgba(0,180,216,.15); }
+.lb-row input:focus, .lb-row select:focus, .lb-input:focus { outline: none; border-color: var(--dh-brand); box-shadow: 0 0 0 3px rgba(26,82,118,.14); }
 .lb-row .unit { display: flex; gap: 6px; align-items: center; }
 .lb-row .unit span { white-space: nowrap; color: var(--dh-muted); font-size: .88rem; }
 .lb-check { display: flex; gap: 8px; align-items: center; margin: 6px 0; font-size: .92rem; }
@@ -59,7 +59,7 @@ input.num { text-align: right; }
 /* ---------- 표 ---------- */
 .lb-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 10px 0; }
 .lb-table th, .lb-table td { padding: 7px 8px; border-bottom: 1px solid var(--dh-line); text-align: left; vertical-align: middle; }
-.lb-table th { background: #eef6fb; color: var(--dh-brand-700); font-weight: 700; white-space: nowrap; }
+.lb-table th { background: #f6f8fa; color: #47606f; font-weight: 700; white-space: nowrap; }
 .lb-table td.r, .lb-table th.r { text-align: right; }
 .lb-table input, .lb-table select { width: 100%; padding: 6px 8px; font: inherit; font-size: .9rem; border: 1px solid var(--dh-line); border-radius: 8px; background: #fbfdff; }
 .lb-table tfoot td { font-weight: 800; background: var(--dh-sea-foam); }
@@ -67,7 +67,7 @@ input.num { text-align: right; }
 .lb-scroll { overflow-x: auto; }
 
 .lb-mini-btn {
-  border: 1.5px solid var(--dh-line); background: #fff; color: var(--dh-brand); border-radius: 999px;
+  border: 1px solid var(--dh-line); background: #fff; color: var(--dh-brand); border-radius: 999px;
   padding: 5px 12px; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
 }
 .lb-mini-btn:hover { border-color: var(--dh-aqua); background: var(--dh-sea-foam); }
@@ -80,25 +80,25 @@ input.num { text-align: right; }
   background: var(--dh-sea-foam); border: 1px solid var(--dh-line);
 }
 .lb-big .item .k { font-size: .82rem; color: var(--dh-muted); display: flex; align-items: center; gap: 4px; }
-.lb-big .item .v { font-size: 1.35rem; font-weight: 900; color: var(--dh-brand-900); }
+.lb-big .item .v { font-size: 1.35rem; font-weight: 800; color: var(--dh-brand); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .lb-big .item .v small { font-size: .85rem; font-weight: 700; color: var(--dh-muted); }
-.lb-big .item.hl { background: linear-gradient(135deg, #fff9ef, #fff3d6); border-color: #f2e3c4; }
+.lb-big .item.hl { background: #fff; border-color: var(--dh-brand); }
 
 .lb-steps {
   margin: 8px 0; padding: 12px 14px; font-family: 'D2Coding', Consolas, monospace; font-size: .86rem;
-  background: #f7fbfe; border: 1px dashed var(--dh-line); border-radius: 10px; white-space: pre-wrap; line-height: 1.7;
+  background: #f6f8fa; border: 1px solid var(--dh-line); border-radius: 10px; white-space: pre-wrap; line-height: 1.7;
 }
 .lb-warn {
   margin: 10px 0; padding: 10px 14px; border-radius: 10px; font-size: .9rem;
-  background: #fff1ef; border: 1px solid #ffcdc6; border-left: 4px solid var(--dh-coral); color: #8a2a1f;
+  background: #fff1ef; border: 1px solid #ffcdc6; color: #8a2a1f;
 }
 .lb-ok {
   margin: 10px 0; padding: 10px 14px; border-radius: 10px; font-size: .9rem;
-  background: #ecfbf3; border: 1px solid #bfe9d2; border-left: 4px solid #16a36a; color: #0c6b45;
+  background: #ecfbf3; border: 1px solid #bfe9d2; color: #0c6b45;
 }
 .lb-banner {
   margin: 0 0 14px; padding: 12px 16px; border-radius: 10px; font-weight: 700;
-  background: var(--dh-sand); border: 1px solid #f2e3c4; border-left: 4px solid var(--dh-sun); color: #7a5300;
+  background: var(--dh-sand); border: 1px solid #f2e3c4; color: #7a5300;
 }
 .lb-law { font-size: .82rem; color: var(--dh-muted); margin-top: 8px; }
 
@@ -106,10 +106,10 @@ input.num { text-align: right; }
 .lb-help {
   display: inline-flex; align-items: center; justify-content: center;
   width: 20px; height: 20px; padding: 0; margin-left: 4px; flex: none;
-  border-radius: 50%; border: 1.5px solid var(--dh-aqua); background: #fff;
+  border-radius: 50%; border: 1px solid #b4c0cb; background: #fff;
   color: var(--dh-brand); font-size: .78rem; font-weight: 900; line-height: 1; cursor: pointer; vertical-align: middle;
 }
-.lb-help:hover { background: var(--dh-aqua); color: #fff; }
+.lb-help:hover { background: var(--dh-brand); border-color: var(--dh-brand); color: #fff; }
 .lb-pop-backdrop { position: fixed; inset: 0; background: rgba(0, 30, 60, .35); z-index: 900; display: none; }
 .lb-pop {
   position: fixed; z-index: 901; display: none;
@@ -189,3 +189,10 @@ input.num { text-align: right; }
 .lb-paper table td { background: #fff !important; color: #111 !important; font-weight: 400; }
 .lb-paper h1 { letter-spacing: .12em; }
 @media print { body.lb-doc-mode .dh-card::before, body.lb-doc-mode .dh-card::after { display: none !important; } }
+
+/* 2026.12 디자인 정리: 도구 이동 줄은 공통 상단 메뉴가 대신함 */
+.lb-toolnav { display: none; }
+.lb-tabs { border-bottom: 1px solid var(--dh-line); }
+.lb-tabs button { border-bottom-width: 2px; margin-bottom: -1px; }
+.lb-row > label { color: #47606f; }
+.lb-table tfoot td { background: var(--dh-sea-foam); }

@@ -21,15 +21,15 @@
         }
         h1 {
             text-align: center;
-            color: #005a9e;
+            color: #1a5377;
             margin-bottom: 30px;
             font-size: 2rem;
         }
         h2 {
-            color: #005a9e;
+            color: #1a5377;
             margin-top: 40px;
             margin-bottom: 15px;
-            border-bottom: 2px solid #005a9e;
+            border-bottom: 2px solid #1a5377;
             padding-bottom: 10px;
             font-size: 1.7rem;
         }
@@ -49,20 +49,20 @@
             text-align: center;
         }
         th {
-            background-color: #005a9e;
+            background-color: #1a5377;
             color: white;
             font-size: 1.1rem;
         }
         /* 보수기준표 하위 헤더 스타일 */
         .sub-header th {
-            background-color: #0277bd;
+            background-color: #1c5a80;
             font-size: 1rem;
         }
         tr:nth-child(even) {
             background-color: #f2f2f2;
         }
         .category {
-            background-color: #e6f3ff;
+            background-color: #edf4f8;
             font-weight: bold;
         }
         .notes {
@@ -70,12 +70,12 @@
             padding: 15px;
             border-radius: 5px;
             margin-top: 20px;
-            border-left: 5px solid #005a9e;
+            border-left: 5px solid #1a5377;
             font-size: 0.9rem;
         }
         .notes h3 {
             margin-top: 0;
-            color: #005a9e;
+            color: #1a5377;
             font-size: 1.1rem;
         }
         .tab-container {
@@ -96,7 +96,7 @@
             flex: 1 0 auto;
         }
         .tab-button.active {
-            background-color: #005a9e;
+            background-color: #1a5377;
             color: white;
         }
         .tab-content {
@@ -173,7 +173,7 @@
                 white-space: nowrap;
             }
             /* 계산기 컨테이너 개선 */
-            #adjustment > div, #accounting > div {
+            #adjustment > div, #7c9cb0ounting > div {
                 flex-direction: column !important;
             }
             /* 모바일에서 가로 스크롤 허용 */
@@ -310,7 +310,7 @@
         button {
             padding: 10px 15px;
             font-size: 1.05rem;
-            background-color: #005a9e;
+            background-color: #1a5377;
             color: white;
             border: none;
             border-radius: 4px;
@@ -382,7 +382,7 @@
             bottom: 20px;
             right: 20px;
             padding: 12px 24px;
-            background-color: #005a9e;
+            background-color: #1a5377;
             color: white;
             border: none;
             border-radius: 5px;
@@ -393,7 +393,7 @@
         }
         
         .pdf-button:hover {
-            background-color: #004a8e;
+            background-color: #20506e;
         }
         
         /* PDF용 페이지 브레이크 */
@@ -412,14 +412,18 @@
         }
         
         .calc-selector-btn.active {
-            background-color: #005a9e !important;
+            background-color: #1a5377 !important;
             color: white !important;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link rel="stylesheet" href="../css/site.css">
+<!-- dh-recolored -->
 </head>
 <body>
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
     <div class="container">
         <h1>대한세무법인 개인 세무대리 보수기준표</h1>
         
@@ -436,9 +440,9 @@
                 
                 <!-- 모바일 환경에서 계산기 타입 선택 버튼 -->
                 <div class="calculator-selector" style="display: none; width: 100%; margin-bottom: 15px; text-align: center;">
-                    <div style="font-weight: bold; margin-bottom: 10px; color: #005a9e; font-size: 1.1rem;">계산기 유형 선택</div>
+                    <div style="font-weight: bold; margin-bottom: 10px; color: #1a5377; font-size: 1.1rem;">계산기 유형 선택</div>
                     <div style="display: flex; justify-content: center; gap: 10px;">
-                        <button id="personal-calc-btn" class="calc-selector-btn active" style="flex: 1; max-width: 150px; background-color: #005a9e; color: white;" onclick="switchCalculator('personal')">PC방 조정료 계산기</button>
+                        <button id="personal-calc-btn" class="calc-selector-btn active" style="flex: 1; max-width: 150px; background-color: #1a5377; color: white;" onclick="switchCalculator('personal')">PC방 조정료 계산기</button>
                         <button id="personalB-calc-btn" class="calc-selector-btn" style="flex: 1; max-width: 150px; background-color: #f1f1f1; color: #333;" onclick="switchCalculator('personalB')">사업소득자 수수료 계산기</button>
                     </div>
                 </div>
@@ -446,13 +450,13 @@
                 <!-- PC방 조정료 계산기 -->
                 <div id="personal-calculator" style="flex: 1; min-width: 45%;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                        <h3 style="margin: 0; color: #005a9e;">PC방 조정료 계산기</h3>
+                        <h3 style="margin: 0; color: #1a5377;">PC방 조정료 계산기</h3>
                         <div style="text-align: right; font-size: 1.2rem;"><small>[단위: 원]</small></div>
                     </div>
                     
                     <!-- PC방 조정료 계산기 입력 폼 -->
                     <div style="margin-top: 15px; margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; background-color: #f9f9f9;">
-                        <h4 style="color: #005a9e; margin-top: 0; font-size: 1rem;">총 수익</h4>
+                        <h4 style="color: #1a5377; margin-top: 0; font-size: 1rem;">총 수익</h4>
                         <div style="display: flex; gap: 10px; margin-bottom: 10px;">
                             <input type="text" id="personal-amount" placeholder="수입(자산)금액 입력 (단위: 원)" style="flex: 1; padding: 8px;" oninput="formatInputWithCommas(this); calculatePersonalFee()">
                         </div>
@@ -475,13 +479,13 @@
                 <!-- 사업소득자 수수료 계산기 -->
                 <div id="personalB-calculator" style="flex: 1; min-width: 45%;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
-                        <h3 style="margin: 0; color: #005a9e;">사업소득자 수수료 계산기</h3>
+                        <h3 style="margin: 0; color: #1a5377;">사업소득자 수수료 계산기</h3>
                         <div style="text-align: right; font-size: 1.2rem;"><small>[단위: 원]</small></div>
                     </div>
                     
                     <!-- 사업소득자 수수료 계산기 입력 폼 -->
                     <div style="margin-top: 15px; margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; background-color: #f9f9f9;">
-                        <h4 style="color: #005a9e; margin-top: 0; font-size: 1rem;">총 수익</h4>
+                        <h4 style="color: #1a5377; margin-top: 0; font-size: 1rem;">총 수익</h4>
                         <div style="display: flex; gap: 10px; margin-bottom: 10px;">
                             <input type="text" id="personalB-amount" placeholder="수입(자산)금액 입력 (단위: 원)" style="flex: 1; padding: 8px;" oninput="formatInputWithCommas(this); calculatePersonalBFee()">
                         </div>
@@ -495,8 +499,8 @@
             <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between;">
                 <!-- PC방 조정료 기준표 -->
                 <div id="personal-tables" style="flex: 1; min-width: 45%;">
-                    <div class="toggle-header" onclick="toggleTable('personal-table-container')" style="cursor: pointer; background-color: #e6f3ff; padding: 10px; border-radius: 5px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
-                        <h3 style="margin: 0; color: #005a9e;">PC방 조정료 기준표 </h3>
+                    <div class="toggle-header" onclick="toggleTable('personal-table-container')" style="cursor: pointer; background-color: #edf4f8; padding: 10px; border-radius: 5px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="margin: 0; color: #1a5377;">PC방 조정료 기준표 </h3>
                         <span id="personal-table-toggle" style="font-weight: bold;">▼</span>
                     </div>
                     <div id="personal-table-container" class="table-container" style="display: none;">
@@ -550,8 +554,8 @@
                 
                 <!-- 사업소득 수수료 기준표 -->
                 <div id="personalB-tables" style="flex: 1; min-width: 45%;">
-                    <div class="toggle-header" onclick="toggleTable('personalB-table-container')" style="cursor: pointer; background-color: #e6f3ff; padding: 10px; border-radius: 5px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
-                        <h3 style="margin: 0; color: #005a9e;">사업소득 수수료 기준표</h3>
+                    <div class="toggle-header" onclick="toggleTable('personalB-table-container')" style="cursor: pointer; background-color: #edf4f8; padding: 10px; border-radius: 5px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="margin: 0; color: #1a5377;">사업소득 수수료 기준표</h3>
                         <span id="personalB-table-toggle" style="font-weight: bold;">▼</span>
                     </div>
                     <div id="personalB-table-container" class="table-container" style="display: none;">

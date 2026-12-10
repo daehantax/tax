@@ -10,8 +10,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --blue:#1a5ea8;--blue-dark:#0d3d73;--blue-light:#e8f0fb;
-  --gray-bg:#f4f5f7;--gray-border:#dde1e7;--gray-text:#6b7280;--text:#111827;
+  --blue:#1c5a81;--blue-dark:#1d4863;--blue-light:#ebf3f8;
+  --gray-bg:#f4f5f7;--gray-border:#dde1e7;--gray-text:#6b7280;--text:#111f27;
   --green:#16a34a;--red:#dc2626;--amber:#d97706;
 }
 body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
@@ -28,7 +28,7 @@ body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto San
 .btn{padding:6px 13px;border-radius:5px;border:none;cursor:pointer;font-size:12px;
   font-family:inherit;display:inline-flex;align-items:center;gap:5px;font-weight:600;transition:all 0.15s}
 .btn-pdf{background:#e74c3c;color:#fff}.btn-pdf:hover{background:#c0392b}
-.btn-word{background:#2471a3;color:#fff}.btn-word:hover{background:#1a5276}
+.btn-word{background:#1d5b82;color:#fff}.btn-word:hover{background:#205170}
 .btn-print{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3)}
 .btn-print:hover{background:rgba(255,255,255,0.25)}
 .btn-reset{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.2)}
@@ -47,12 +47,12 @@ body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto San
 .sbtn{padding:5px 11px;border-radius:4px;border:none;cursor:pointer;font-size:11px;
   font-family:inherit;font-weight:600;display:inline-flex;align-items:center;gap:4px;transition:all 0.12s}
 .sbtn-save{background:var(--green);color:#fff}.sbtn-save:hover{background:#15803d}
-.sbtn-auto{background:#f0f4fa;color:var(--blue);border:1px solid #c3d6f5}
+.sbtn-auto{background:#f0f6f9;color:var(--blue);border:1px solid #cce0ec}
 .sbtn-auto:hover{background:var(--blue-light)}
 .save-list{display:flex;flex-direction:column;gap:4px;max-height:160px;overflow-y:auto}
 .save-item{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--gray-border);
   border-radius:5px;background:#fafafa;cursor:pointer;transition:background 0.1s}
-.save-item:hover{background:var(--blue-light);border-color:#c3d6f5}
+.save-item:hover{background:var(--blue-light);border-color:#cce0ec}
 .save-item-info{flex:1;min-width:0}
 .save-item-name{font-size:12px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .save-item-date{font-size:10px;color:var(--gray-text)}
@@ -80,7 +80,7 @@ body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto San
 .check-item:hover{background:var(--blue-light)}
 .check-item input[type=checkbox]{width:14px;height:14px;cursor:pointer;accent-color:var(--blue);flex-shrink:0}
 .check-item-etc{grid-column:1/-1;display:flex;align-items:center;gap:6px;padding:5px 6px;
-  border-radius:4px;background:#f8f9fa;border:1px dashed #c3d6f5;margin-top:2px}
+  border-radius:4px;background:#f8f9fa;border:1px dashed #cce0ec;margin-top:2px}
 .check-item-etc input[type=checkbox]{width:14px;height:14px;cursor:pointer;accent-color:var(--blue);flex-shrink:0}
 .etc-input{flex:1;border:none;border-bottom:1px solid var(--gray-border);border-radius:0;
   padding:2px 4px;font-size:11.5px;font-family:inherit;background:transparent;color:var(--text)}
@@ -101,13 +101,13 @@ body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto San
 .doc-subtitle{text-align:center;font-size:10px;color:#666;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #111}
 .doc-notice{background:#fffbeb;border-left:3px solid #f59e0b;padding:4px 9px;font-size:10px;color:#92400e;margin-bottom:12px;line-height:1.45}
 .doc-section{margin-bottom:11px}
-.doc-section-hd{font-size:11.5px;font-weight:700;background:#1a5ea8;color:#fff;padding:4px 9px;letter-spacing:0.04em}
+.doc-section-hd{font-size:11.5px;font-weight:700;background:#1c5a81;color:#fff;padding:4px 9px;letter-spacing:0.04em}
 .doc-table{width:100%;border-collapse:collapse;font-size:11px}
 .doc-table td{border:1px solid #ccc;padding:4px 8px;vertical-align:middle}
-.doc-table td.lbl{background:#f0f4fa;font-weight:600;width:90px;color:#334155;white-space:nowrap}
+.doc-table td.lbl{background:#f0f6f9;font-weight:600;width:90px;color:#334855;white-space:nowrap}
 .doc-table td.val{color:#111}
 .task-tags{display:flex;flex-wrap:wrap;gap:3px;padding:1px 0}
-.task-tag{background:#e8f0fb;color:#1a5ea8;padding:1px 8px;border-radius:20px;font-size:10px;font-weight:600;border:1px solid #c3d6f5}
+.task-tag{background:#ebf3f8;color:#1c5a81;padding:1px 8px;border-radius:20px;font-size:10px;font-weight:600;border:1px solid #cce0ec}
 .sig-block{margin-top:16px;padding-top:12px;border-top:1.5px solid #111}
 .sig-date{text-align:center;font-size:11.5px;margin-bottom:12px;font-weight:500}
 .sig-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -144,8 +144,12 @@ body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto San
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
+<link rel="stylesheet" href="../css/site.css">
+<!-- dh-recolored -->
 </head>
 <body>
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
 
 <div class="header">
   <div class="header-left">

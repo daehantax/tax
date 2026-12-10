@@ -12,8 +12,8 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --navy: #1a2340;
-    --navy-mid: #2c3a5c;
+    --navy: #1a3140;
+    --navy-mid: #2c4a5c;
     --gold: #b8962e;
     --gold-light: #d4b86a;
     --panel-bg: #f0ece4;
@@ -99,8 +99,22 @@
     .doc { box-shadow: none !important; border: none !important; margin: 0 !important; height: 297mm; }
   }
 </style>
+<link rel="stylesheet" href="../css/site.css">
+<style id="dh-skin">
+  /* 2026.12 공통 디자인에 맞춘 이 페이지 보정 (화면 전용) */
+  @media screen {
+  .topbar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+  .controls{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .btn-action{background:var(--navy);border-radius:10px} .btn-action:hover{background:var(--navy-d)}
+  .instruction{color:var(--ink-3)}
+  .btn-download-single{background:var(--navy);border-radius:8px}
+  }
+</style>
+<!-- dh-recolored -->
 </head>
 <body>
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
 
 <div class="topbar">
   <div style="font-size: 18px; font-weight: 700;">대한세무법인 일괄 청구서 생성기</div>

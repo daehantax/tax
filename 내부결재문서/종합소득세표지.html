@@ -9,22 +9,22 @@
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
 
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1e40af;
+            --primary: #216a97;
+            --primary-dark: #1d5c84;
             --secondary: #64748b;
             --success: #059669;
             --danger: #dc2626;
-            --bg: #f1f5f9;
+            --bg: #f1f6f9;
             --surface: #ffffff;
-            --border: #cbd5e1;
-            --table-head: #e8edf5;
+            --border: #c7d5de;
+            --table-head: #e8f0f5;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Noto Sans KR', sans-serif;
             background: var(--bg);
-            color: #1e293b;
+            color: #1e303b;
             font-size: 10pt;
             padding: 5mm 20px 20px 20px;
             zoom: 125%;
@@ -84,11 +84,11 @@
         .search-dropdown .dd-item {
             padding: 9px 12px;
             cursor: pointer;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f6f9;
             font-size: 13px;
         }
-        .search-dropdown .dd-item:hover { background: #eff6ff; }
-        .search-dropdown .dd-item.active { background: #dbeafe; }
+        .search-dropdown .dd-item:hover { background: #f3f8fb; }
+        .search-dropdown .dd-item.active { background: #e4eef5; }
         .search-dropdown .dd-empty {
             padding: 12px; color: var(--secondary); font-size: 12px; text-align: center;
         }
@@ -98,8 +98,8 @@
             padding: 2px 7px;
             font-size: 11px;
             font-weight: 600;
-            color: #1e40af;
-            background: #dbeafe;
+            color: #1d5c84;
+            background: #e4eef5;
             border-radius: 999px;
             vertical-align: middle;
         }
@@ -144,7 +144,7 @@
 
         .report-header {
             background: #ffffff;
-            color: #1e293b;
+            color: #1e303b;
             padding: 14px 24px;
             text-align: center;
             font-size: 18pt;
@@ -194,7 +194,7 @@
         .code-row { display: grid; grid-template-columns: 72px 80px 1fr; align-items: center; gap: 6px; }
         .code-auto { 
             font-size: 11px; color: var(--primary); 
-            background: #eff6ff; padding: 4px 8px; border-radius: 4px; 
+            background: #f3f8fb; padding: 4px 8px; border-radius: 4px; 
             display: inline-block;
         }
 
@@ -223,7 +223,7 @@
         .main-table td:last-child { border-right: none; }
 
         /* 연도 구분 강조 */
-        .col-2024 { background: #f0f6ff; }
+        .col-2024 { background: #f4f8fb; }
         .col-2025 { background: #ffffff; }
         .col-label { background: #f8fafc; font-weight: 600; color: #475569; font-size: 10.5px; text-align: center; }
 
@@ -233,9 +233,9 @@
             padding: 2px 4px; outline: none;
         }
         .readonly-val { color: var(--primary); font-weight: 700; }
-        .auto-row { background: #eef4ff !important; }
-        .auto-row .col-2024 { background: #e8f0fe !important; }
-        .auto-row .col-2025 { background: #f5f8ff !important; }
+        .auto-row { background: #f3f7fa !important; }
+        .auto-row .col-2024 { background: #eef4f8 !important; }
+        .auto-row .col-2025 { background: #f8fbfc !important; }
 
         /* 납부세액 강조 */
         .pay-row td { background: #ecfdf5 !important; border-top: 2px solid #6ee7b7; }
@@ -269,7 +269,7 @@
         .final-edit-btn:hover, .final-auto-btn:hover {
             opacity: 1;
             background: #ffffff;
-            border-color: #cbd5e1;
+            border-color: #c7d5de;
         }
         .manual-mark {
             font-size: 9px;
@@ -304,8 +304,8 @@
             top: 2px;
             right: 4px;
             font-size: 9px;
-            color: #2563eb;
-            background: #dbeafe;
+            color: #216a97;
+            background: #e4eef5;
             padding: 1px 5px;
             border-radius: 3px;
             font-weight: 600;
@@ -340,7 +340,7 @@
         .rate-table-area { padding: 6px 10px; background: #ffffff; flex: 0 0 auto; border-right: 1px solid var(--border); display: flex; flex-direction: column; }
         .rate-ref-table-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
         .rate-ref-table { font-size: 9px; width: 100%; border-collapse: collapse; height: 100%; }
-        .rate-ref-table thead tr th { background: #e8edf5; padding: 3px 6px; font-weight: 600; text-align: center; border: 1px solid var(--border); }
+        .rate-ref-table thead tr th { background: #e8f0f5; padding: 3px 6px; font-weight: 600; text-align: center; border: 1px solid var(--border); }
         .rate-ref-table tbody tr { }
         .rate-ref-table tbody tr td { padding: 2px 6px; border: 1px solid var(--border); text-align: center; }
         .rate-ref-table tbody { height: 100%; }
@@ -350,15 +350,15 @@
 
         /* 신고유형 안내 테이블 */
         .guide-table { width: 100%; border-collapse: collapse; font-size: 9px; text-align: center; flex: 1; }
-        .guide-table th { background: #e8edf5; padding: 3px 3px; border: 1px solid var(--border); font-weight: 600; font-size: 8.5px; }
+        .guide-table th { background: #e8f0f5; padding: 3px 3px; border: 1px solid var(--border); font-weight: 600; font-size: 8.5px; }
         .guide-table td { padding: 3px 3px; border: 1px solid var(--border); font-size: 8.5px; }
         .guide-table .row-header { background: #f8fafc; font-weight: 600; font-size: 8.5px; }
-        .guide-table .bold-cell { font-weight: 700; color: #1d4ed8; font-size: 9px; }
+        .guide-table .bold-cell { font-weight: 700; color: #1f648f; font-size: 9px; }
 
         /* 연도 편집 버튼 */
         .year-edit-btn {
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
+            background: #f1f6f9;
+            border: 1px solid #c7d5de;
             color: #475569;
             font-size: 11px;
             padding: 2px 8px;
@@ -367,7 +367,7 @@
             margin-left: 8px;
             vertical-align: middle;
         }
-        .year-edit-btn:hover { background: #e2e8f0; }
+        .year-edit-btn:hover { background: #e2ebf0; }
 
         /* 결재란 */
         .approval-area {
@@ -385,7 +385,7 @@
             vertical-align: top;
         }
         .approval-table .ap-head {
-            background: #e8edf5;
+            background: #e8f0f5;
             font-weight: 700;
             padding: 4px 24px;
             font-size: 10px;
@@ -411,10 +411,10 @@
         }
         .bizcode-dropdown.open { display: block; }
         .bizcode-item {
-            padding: 8px 12px; cursor: pointer; border-bottom: 1px solid #f1f5f9;
+            padding: 8px 12px; cursor: pointer; border-bottom: 1px solid #f1f6f9;
             font-size: 12px; display: flex; gap: 8px; align-items: flex-start;
         }
-        .bizcode-item:hover { background: #eff6ff; }
+        .bizcode-item:hover { background: #f3f8fb; }
         .bizcode-item .biz-code { color: var(--primary); font-weight: 700; min-width: 56px; }
         .bizcode-item .biz-detail { color: #374151; }
 
@@ -470,7 +470,7 @@
                 height: 10mm !important;
             }
 
-            .report-header { padding: 8px 16px; font-size: 17pt; color: #1e293b; background: #fff; border-bottom: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; flex-shrink: 0; }
+            .report-header { padding: 8px 16px; font-size: 17pt; color: #1e303b; background: #fff; border-bottom: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; flex-shrink: 0; }
             .info-grid { padding: 5px 10px; gap: 12px; flex-shrink: 0; align-items: stretch; border-bottom: none; }
             .info-grid > div:last-child { display: flex; flex-direction: column; }
             .info-grid > div:last-child .input-row:last-child { flex: 1; min-height: 0; }
@@ -716,8 +716,12 @@
         /* + key indicator */
         .plus-hint { font-size: 10px; color: #94a3b8; margin-left: 4px; }
     </style>
+<link rel="stylesheet" href="../css/site.css">
+<!-- dh-recolored -->
 </head>
 <body>
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
 <div class="container">
 
     <!-- 관리 바 -->
@@ -758,18 +762,18 @@
                 <span class="search-icon">▾</span>
                 <div class="search-dropdown" id="clientDropdown"></div>
             </div>
-            <button class="btn" onclick="newClient()" style="background:#4f46e5; color:white; font-weight:600;" title="폼을 비우고 새 거래처 입력을 시작합니다">🆕 신규</button>
+            <button class="btn" onclick="newClient()" style="background:#236f9e; color:white; font-weight:600;" title="폼을 비우고 새 거래처 입력을 시작합니다">🆕 신규</button>
             <button class="btn btn-primary" onclick="saveData()">💾 저장</button>
             <button class="btn btn-danger" onclick="deleteData()">🗑️ 삭제</button>
             <button class="btn btn-danger" onclick="openBulkDeleteModal()" style="background:#7f1d1d;" title="여러 거래처를 한번에 선택하여 삭제합니다">🗑️ 일괄 삭제</button>
             <div style="flex-basis:100%; height:0; margin:0; padding:0;"></div>
-            <button class="btn" onclick="openManagerChangeModal()" style="background:#0f766e;color:white;font-weight:600;" title="거래처의 담당자를 일괄/건별로 변경합니다">👤 담당자 변경</button>
+            <button class="btn" onclick="openManagerChangeModal()" style="background:#1e4b67;color:white;font-weight:600;" title="거래처의 담당자를 일괄/건별로 변경합니다">👤 담당자 변경</button>
             <button class="btn btn-outline" onclick="shiftYear()" title="당해 데이터를 전년으로 이월합니다">📅 이월</button>
             <button class="btn btn-outline" onclick="unshiftYear()" title="이월 직전 상태로 되돌립니다">↩️ 전년</button>
             <button class="btn btn-outline" onclick="doPrint()">🖨️ 인쇄</button>
-            <button class="btn" onclick="openBulkPrintModal()" style="background:#0c4a6e;color:white;font-weight:600;" title="담당자에게 배정된 모든 거래처의 표지를 한번에 인쇄합니다">📑 일괄 인쇄</button>
+            <button class="btn" onclick="openBulkPrintModal()" style="background:#1b455f;color:white;font-weight:600;" title="담당자에게 배정된 모든 거래처의 표지를 한번에 인쇄합니다">📑 일괄 인쇄</button>
             <button class="btn" id="excelExportBtn" onclick="exportToExcel()" style="background:#1d6f42;color:white;font-weight:600;" disabled title="Firebase 데이터 로딩 중...">📊 엑셀 내보내기</button>
-            <button class="btn" id="excelImportBtn" onclick="_handleExcelImportClick()" style="background:#0c4a6e;color:white;font-weight:600;" disabled title="Firebase 데이터 로딩 중...">📥 엑셀 업로드</button>
+            <button class="btn" id="excelImportBtn" onclick="_handleExcelImportClick()" style="background:#1b455f;color:white;font-weight:600;" disabled title="Firebase 데이터 로딩 중...">📥 엑셀 업로드</button>
             <input type="file" id="excelImportFile" accept=".xlsx,.xls" style="display:none;" onchange="importFromExcel(event)">
         </div>
 
@@ -789,10 +793,10 @@
         <!-- 엑셀 업로드 - 담당자 선택 모달 -->
         <div id="excelImportModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9999; align-items:center; justify-content:center;">
             <div style="background:#fff; padding:22px 26px; border-radius:10px; min-width:340px; max-width:440px; box-shadow:0 6px 24px rgba(0,0,0,0.25); font-family:inherit;">
-                <h3 style="margin:0 0 10px 0; font-size:16px; color:#0c4a6e;">📥 엑셀 업로드 - 담당자 선택</h3>
+                <h3 style="margin:0 0 10px 0; font-size:16px; color:#1b455f;">📥 엑셀 업로드 - 담당자 선택</h3>
                 <p id="excelImportModalInfo" style="margin:0 0 14px 0; font-size:13px; color:#374151; line-height:1.5;"></p>
                 <label style="display:block; margin-bottom:6px; font-size:13px; font-weight:600;">담당자</label>
-                <select id="excelImportManagerSelect" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:14px; font-family:inherit;"></select>
+                <select id="excelImportManagerSelect" style="width:100%; padding:8px 10px; border:1px solid #c7d5de; border-radius:6px; font-size:14px; font-family:inherit;"></select>
                 <p style="margin:8px 0 0 0; font-size:11px; color:#6b7280;">선택한 담당자에게 신규 거래처가 일괄 배정됩니다. <b>(미지정)</b>을 고르면 담당자 없이 등록되며, 나중에 "👤 담당자 변경" 기능으로 배정할 수 있어요. (같은 상호가 이미 있으면 건너뜁니다)</p>
                 <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
                     <button class="btn btn-outline" onclick="_cancelExcelImport()" style="padding:7px 16px;">취소</button>
@@ -810,9 +814,9 @@
                 <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
                     <input type="text" id="bulkDeleteSearch" placeholder="🔍 거래처 검색..." autocomplete="off"
                         oninput="renderBulkDeleteList()"
-                        style="flex:1; min-width:140px; padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; font-family:inherit;">
+                        style="flex:1; min-width:140px; padding:7px 10px; border:1px solid #c7d5de; border-radius:6px; font-size:13px; font-family:inherit;">
                     <select id="bulkDeleteManagerFilter" onchange="renderBulkDeleteList()"
-                        style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; font-family:inherit; min-width:120px;"></select>
+                        style="padding:7px 10px; border:1px solid #c7d5de; border-radius:6px; font-size:13px; font-family:inherit; min-width:120px;"></select>
                 </div>
 
                 <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 4px; border-top:1px solid #e5e7eb; border-bottom:1px solid #e5e7eb; margin-bottom:6px;">
@@ -835,14 +839,14 @@
         <!-- 담당자별 일괄 인쇄 모달 -->
         <div id="bulkPrintModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9999; align-items:center; justify-content:center;">
             <div style="background:#fff; padding:22px 26px; border-radius:10px; min-width:380px; max-width:480px; box-shadow:0 6px 24px rgba(0,0,0,0.25); font-family:inherit;">
-                <h3 style="margin:0 0 10px 0; font-size:16px; color:#0c4a6e;">📑 담당자별 표지 일괄 인쇄</h3>
+                <h3 style="margin:0 0 10px 0; font-size:16px; color:#1b455f;">📑 담당자별 표지 일괄 인쇄</h3>
                 <p style="margin:0 0 12px 0; font-size:12px; color:#6b7280; line-height:1.5;">선택한 담당자에게 배정된 모든 거래처의 표지를 한번에 인쇄합니다. <br>각 거래처는 새 페이지로 분리되어 출력돼요.</p>
                 <label style="display:block; margin-bottom:6px; font-size:13px; font-weight:600;">담당자</label>
-                <select id="bulkPrintManagerSelect" onchange="_updateBulkPrintInfo()" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:14px; font-family:inherit;"></select>
-                <p id="bulkPrintInfo" style="margin:10px 0 0 0; font-size:13px; color:#0369a1; font-weight:600;"></p>
+                <select id="bulkPrintManagerSelect" onchange="_updateBulkPrintInfo()" style="width:100%; padding:8px 10px; border:1px solid #c7d5de; border-radius:6px; font-size:14px; font-family:inherit;"></select>
+                <p id="bulkPrintInfo" style="margin:10px 0 0 0; font-size:13px; color:#1a5478; font-weight:600;"></p>
                 <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
                     <button class="btn btn-outline" onclick="_cancelBulkPrint()" style="padding:7px 16px;">취소</button>
-                    <button class="btn btn-primary" onclick="_runBulkPrint()" style="padding:7px 16px; background:#0c4a6e; border-color:#0c4a6e;">🖨️ 인쇄 시작</button>
+                    <button class="btn btn-primary" onclick="_runBulkPrint()" style="padding:7px 16px; background:#1b455f; border-color:#1b455f;">🖨️ 인쇄 시작</button>
                 </div>
             </div>
         </div>
@@ -850,19 +854,19 @@
         <!-- 거래처 담당자 변경 모달 (일괄/건별) -->
         <div id="managerChangeModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:9999; align-items:center; justify-content:center;">
             <div style="background:#fff; padding:20px 22px; border-radius:10px; width:720px; max-width:95vw; max-height:90vh; box-shadow:0 6px 24px rgba(0,0,0,0.25); font-family:inherit; display:flex; flex-direction:column;">
-                <h3 style="margin:0 0 6px 0; font-size:16px; color:#0f766e;">👤 거래처 담당자 변경</h3>
+                <h3 style="margin:0 0 6px 0; font-size:16px; color:#1e4b67;">👤 거래처 담당자 변경</h3>
                 <p style="margin:0 0 12px 0; font-size:12px; color:#6b7280; line-height:1.55;">
-                    <b style="color:#0f766e;">일괄 변경:</b> 좌측 체크박스로 거래처를 선택한 뒤, 하단의 "선택 일괄 적용" 영역에서 담당자를 골라 적용을 누르면 한꺼번에 바뀝니다.<br>
-                    <b style="color:#0f766e;">건별 변경:</b> 각 행 우측의 셀렉트박스로 행마다 담당자를 다르게 지정할 수 있습니다. 마지막에 <b>"변경사항 저장"</b> 버튼을 눌러야 실제로 저장됩니다.
+                    <b style="color:#1e4b67;">일괄 변경:</b> 좌측 체크박스로 거래처를 선택한 뒤, 하단의 "선택 일괄 적용" 영역에서 담당자를 골라 적용을 누르면 한꺼번에 바뀝니다.<br>
+                    <b style="color:#1e4b67;">건별 변경:</b> 각 행 우측의 셀렉트박스로 행마다 담당자를 다르게 지정할 수 있습니다. 마지막에 <b>"변경사항 저장"</b> 버튼을 눌러야 실제로 저장됩니다.
                 </p>
 
                 <!-- 검색 / 필터 -->
                 <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
                     <input type="text" id="mgrChgSearch" placeholder="🔍 거래처 검색..." autocomplete="off"
                         oninput="renderMgrChangeList()"
-                        style="flex:1; min-width:160px; padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; font-family:inherit;">
+                        style="flex:1; min-width:160px; padding:7px 10px; border:1px solid #c7d5de; border-radius:6px; font-size:13px; font-family:inherit;">
                     <select id="mgrChgFilter" onchange="renderMgrChangeList()"
-                        style="padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; font-family:inherit; min-width:150px;"></select>
+                        style="padding:7px 10px; border:1px solid #c7d5de; border-radius:6px; font-size:13px; font-family:inherit; min-width:150px;"></select>
                 </div>
 
                 <!-- 헤더 -->
@@ -878,17 +882,17 @@
                 <div id="mgrChgList" style="flex:1; overflow-y:auto; min-height:220px; max-height:360px; border:1px solid #e5e7eb; border-radius:6px; background:#f9fafb;"></div>
 
                 <!-- 일괄 적용 영역 -->
-                <div style="margin-top:10px; padding:10px 12px; border:1px dashed #0f766e; border-radius:8px; background:#ecfdf5; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                    <span style="font-size:13px; font-weight:600; color:#0f766e;">선택 항목 일괄 적용 →</span>
-                    <select id="mgrChgBulkTarget" style="padding:6px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; min-width:150px; font-family:inherit; background:#fff;"></select>
-                    <button class="btn" onclick="applyBulkManagerChange()" style="background:#0f766e; color:white; padding:6px 14px; font-size:13px; font-weight:600;">✓ 적용</button>
+                <div style="margin-top:10px; padding:10px 12px; border:1px dashed #1e4b67; border-radius:8px; background:#ecfdf5; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <span style="font-size:13px; font-weight:600; color:#1e4b67;">선택 항목 일괄 적용 →</span>
+                    <select id="mgrChgBulkTarget" style="padding:6px 10px; border:1px solid #c7d5de; border-radius:6px; font-size:13px; min-width:150px; font-family:inherit; background:#fff;"></select>
+                    <button class="btn" onclick="applyBulkManagerChange()" style="background:#1e4b67; color:white; padding:6px 14px; font-size:13px; font-weight:600;">✓ 적용</button>
                     <span style="font-size:11px; color:#6b7280;">선택된 행의 담당자를 한번에 바꿉니다</span>
                 </div>
 
                 <!-- 하단 버튼 -->
                 <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
                     <button class="btn btn-outline" onclick="_cancelMgrChange()" style="padding:7px 16px;">취소</button>
-                    <button class="btn btn-primary" id="mgrChgConfirmBtn" onclick="_confirmMgrChange()" style="padding:7px 16px; background:#0f766e; border-color:#0f766e;" disabled>변경사항 저장 (0건)</button>
+                    <button class="btn btn-primary" id="mgrChgConfirmBtn" onclick="_confirmMgrChange()" style="padding:7px 16px; background:#1e4b67; border-color:#1e4b67;" disabled>변경사항 저장 (0건)</button>
                 </div>
             </div>
         </div>
@@ -1252,7 +1256,7 @@
                             <th colspan="4">추계 신고 유형</th>
                             <th rowspan="3">간편장부</th>
                             <th colspan="2">복식부기</th>
-                            <th rowspan="3" style="color:#1d4ed8;">세무검증<br>성실신고<br>대상자</th>
+                            <th rowspan="3" style="color:#1f648f;">세무검증<br>성실신고<br>대상자</th>
                         </tr>
                         <tr>
                             <th colspan="2">계속사업자</th>
@@ -3194,7 +3198,7 @@ function renderBulkDeleteList() {
             const mgrTag = manager
                 ? `<span style="color:#94a3b8; font-size:11px; margin-left:6px;">[${_escHtml(manager)}]</span>`
                 : '';
-            return `<label for="${id}" style="display:flex; align-items:center; gap:8px; padding:7px 10px; border-bottom:1px solid #eef2f7; cursor:pointer; font-size:13px; background:#fff;">
+            return `<label for="${id}" style="display:flex; align-items:center; gap:8px; padding:7px 10px; border-bottom:1px solid #eef4f7; cursor:pointer; font-size:13px; background:#fff;">
                 <input type="checkbox" id="${id}" data-name="${_escHtmlAttr(name)}" ${checked} onchange="onBulkDeleteItemToggle(this)" style="width:15px; height:15px; cursor:pointer;">
                 <span style="flex:1;">${_escHtml(name)}${mgrTag}</span>
             </label>`;
@@ -3397,19 +3401,19 @@ function renderMgrChangeList() {
             const pending = Object.prototype.hasOwnProperty.call(_mgrChgPending, name);
             const newVal = pending ? _mgrChgPending[name] : current;
             const changedTag = (pending && newVal !== current)
-                ? `<span style="color:#0f766e; font-size:11px; font-weight:700; margin-left:6px;">● 변경예정</span>`
+                ? `<span style="color:#1e4b67; font-size:11px; font-weight:700; margin-left:6px;">● 변경예정</span>`
                 : '';
             const curTag = `<span style="color:#94a3b8; font-size:11px; margin-left:6px;">현재: ${current ? _escHtml(current) : '<i style=\'color:#cbd5e1;\'>미지정</i>'}</span>`;
             const opts =
                 `<option value="">(미지정)</option>` +
                 mgrs.map(m => `<option value="${_escHtmlAttr(m)}"${m === newVal ? ' selected' : ''}>${_escHtml(m)}</option>`).join('');
-            return `<div style="display:flex; align-items:center; gap:8px; padding:7px 10px; border-bottom:1px solid #eef2f7; font-size:13px; background:#fff;">
+            return `<div style="display:flex; align-items:center; gap:8px; padding:7px 10px; border-bottom:1px solid #eef4f7; font-size:13px; background:#fff;">
                 <input type="checkbox" id="${id}" data-name="${_escHtmlAttr(name)}" ${checked} onchange="onMgrChgItemToggle(this)" style="width:15px; height:15px; cursor:pointer;">
                 <label for="${id}" style="flex:1; min-width:0; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
                     <span style="font-weight:500;">${_escHtml(name)}</span>${curTag}${changedTag}
                 </label>
                 <select data-name="${_escHtmlAttr(name)}" data-current="${_escHtmlAttr(current)}" onchange="onMgrChgRowSelect(this)"
-                    style="padding:4px 6px; border:1px solid ${pending ? '#0f766e' : '#cbd5e1'}; border-radius:5px; font-size:12px; min-width:120px; font-family:inherit; ${pending ? 'background:#ecfdf5; font-weight:600; color:#0f766e;' : 'background:#fff;'}">
+                    style="padding:4px 6px; border:1px solid ${pending ? '#1e4b67' : '#c7d5de'}; border-radius:5px; font-size:12px; min-width:120px; font-family:inherit; ${pending ? 'background:#ecfdf5; font-weight:600; color:#1e4b67;' : 'background:#fff;'}">
                     ${opts}
                 </select>
             </div>`;
@@ -4411,7 +4415,7 @@ function _prepareImport(wb, filename) {
     if (fromFile && fromFile !== defaultPick) {
         infoHtml += `<span style="color:#9ca3af;">파일명에서 감지한 담당자 "${_escHtml(fromFile)}"는 목록에 없어 무시했어요.</span>`;
     } else if (fromFile) {
-        infoHtml += `<span style="color:#0369a1;">파일명에서 담당자 "${_escHtml(fromFile)}" 자동 감지됨.</span>`;
+        infoHtml += `<span style="color:#1a5478;">파일명에서 담당자 "${_escHtml(fromFile)}" 자동 감지됨.</span>`;
     }
     info.innerHTML = infoHtml;
 

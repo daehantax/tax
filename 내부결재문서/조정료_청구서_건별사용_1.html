@@ -10,8 +10,8 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --navy: #1a2340;
-    --navy-mid: #2c3a5c;
+    --navy: #1a3140;
+    --navy-mid: #2c4a5c;
     --gold: #b8962e;
     --gold-light: #d4b86a;
     --border: #c8c0b0;
@@ -101,8 +101,20 @@
     .doc { width: 210mm; height: 297mm; padding: 20mm 20mm; margin: 0; border: none; }
   }
 </style>
+<link rel="stylesheet" href="../css/site.css">
+<style id="dh-skin">
+  /* 2026.12 공통 디자인에 맞춘 이 페이지 보정 (화면 전용) */
+  @media screen {
+  .topbar{background:#fff;border-bottom:1px solid var(--line)}
+  .topbar-title{color:var(--ink);letter-spacing:-.01em}
+  .btn-print{background:var(--navy);border-radius:10px} .btn-print:hover{background:var(--navy-d);color:#fff}
+  }
+</style>
+<!-- dh-recolored -->
 </head>
 <body>
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
 
 <div class="topbar">
   <div class="topbar-title">대한세무법인 공문 편집기 (HWP 규격형)</div>

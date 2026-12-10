@@ -22,9 +22,29 @@
             padding: 10px;
         }
     </style>
+<link rel="stylesheet" href="../css/site.css">
+<style id="dh-skin">
+  /* 2026.12 공통 디자인에 맞춘 이 페이지 보정 (화면 전용) */
+  @media screen {
+  body{margin:0;padding:28px 16px 56px;color:var(--ink);line-height:1.6}
+  .container{max-width:640px;background:#fff;padding:24px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .container h2{margin-top:0;font-size:22px;letter-spacing:-.02em}
+  .container label{display:inline-block;margin:6px 0;font-size:15px}
+  .container input[type="number"]{padding:9px 12px;border:1px solid #d3dae1;border-radius:10px;font-size:16px}
+  .container button{margin-top:10px;padding:11px 20px;border:none;border-radius:11px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+  .results{border:none;background:var(--tint);border-radius:12px;padding:14px 16px}
+  body > *:not(.dhn):not(.container):not(script){max-width:640px;margin-left:auto;margin-right:auto}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px}
+  table th,table td{border:1px solid var(--line);padding:8px 12px}
+  table th{background:#f6f8fa;color:var(--ink-2)}
+  }
+</style>
+<!-- dh-recolored -->
 </head>
 
 <body>
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
     <div class="container">
         <h2>종부세 계산기</h2>
         <label>과세표준금액: <input type="number" id="propertyValue"></label><br>

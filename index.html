@@ -4,580 +4,113 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="대한세무법인 - 세무 · 경영 · 재산 · 컨설팅 도우미 모음">
-    <meta name="theme-color" content="#005a9e">
+    <meta name="theme-color" content="#1a5276">
     <title>대한세무법인</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
     <style>
-        /* ===== 대한세무법인 · 심플 레이아웃 ===== */
-        :root {
-            --brand-900: #00325c;
-            --brand: #005a9e;
-            --accent: #00b4d8;
-
-            --bg: #f5f8fb;
-            --surface: #ffffff;
-            --text: #1c2b3a;
-            --muted: #6b7f92;
-            --line: #e2e9f0;
-
-            /* 업로드한 배경사진이 들어가는 자리 */
-            --photo: none;
-        }
-
+        /* 홈 화면 전용 꾸밈 — 공통 색·글꼴은 css/site.css */
+        :root { --photo: none; }
         * { box-sizing: border-box; }
+        body { margin: 0; color: var(--ink); line-height: 1.6; }
 
-        body {
-            margin: 0;
-            font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
-            line-height: 1.6;
-            color: var(--text);
-            background: var(--bg);
-        }
+        .home-side { display: flex; align-items: center; gap: 10px; position: relative; }
+        #live-clock { font-size: 13.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-        /* 전체 배경 모드일 때 사진을 페이지 뒤에 고정 */
-        body.photo-full::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background-image: var(--photo);
-            background-size: cover;
-            background-position: center;
-        }
-        body.photo-full::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            background: rgba(245, 248, 251, .55);
-        }
-        /* 전체 배경 모드: 콘텐츠는 프로스트 글라스로 띄워 사진이 비치게 */
-        body.photo-full .product-section {
-            background: rgba(255, 255, 255, .78);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 8px 28px rgba(0, 40, 75, .10);
-        }
-        body.photo-full nav {
-            background: rgba(255, 255, 255, .72);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        body.photo-full .product-list li {
-            background: rgba(255, 255, 255, .55);
-        }
-        body.photo-full #visitor-count {
-            color: var(--brand-900);
-            text-shadow: 0 1px 6px rgba(255, 255, 255, .8);
-        }
-        body.photo-full { background: transparent; }
-
-        .container {
-            width: min(100% - 32px, 1120px);
-            margin-inline: auto;
-        }
-
-        /* ===== 헤더 ===== */
-        header {
-            position: relative;
-            background: var(--brand);
-            color: #fff;
-        }
-        /* 상단 배경사진 */
-        body.has-photo header {
-            background-image: var(--photo);
-            background-size: cover;
-            background-position: center;
-        }
-        body.has-photo header::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(0, 40, 75, .55) 0%, rgba(0, 50, 92, .68) 100%);
-        }
-        /* 전체 배경 모드에서는 헤더 자체 사진은 끄고 반투명 브랜드 색만 */
-        body.photo-full header { background-image: none; background: rgba(0, 90, 158, .92); }
-        body.photo-full header::before { display: none; }
-
-        .header-inner {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            min-height: 132px;
-            padding: 26px 0;
-        }
-        body.has-photo:not(.photo-full) .header-inner { min-height: 220px; }
-
-        header h1 {
-            margin: 0;
-            font-size: clamp(1.7rem, 4.5vw, 2.4rem);
-            font-weight: 900;
-            letter-spacing: -.02em;
-        }
-        body.has-photo header h1 { text-shadow: 0 2px 14px rgba(0, 30, 55, .5); }
-
-        /* 배경사진 컨트롤 — 평소엔 작은 아이콘 하나만 */
-        .photo-tools {
-            position: absolute;
-            top: 12px;
-            right: 14px;
-            z-index: 200;
-        }
+        /* 배경사진: 평소엔 작은 아이콘 하나 */
         .photo-fab {
-            display: grid;
-            place-items: center;
-            width: 32px;
-            height: 32px;
-            padding: 0;
-            font-size: 15px;
-            line-height: 1;
-            cursor: pointer;
-            color: #fff;
-            background: rgba(255, 255, 255, .10);
-            border: 1px solid rgba(255, 255, 255, .22);
-            border-radius: 50%;
-            opacity: .45;
-            transition: opacity .2s, background .2s;
+            width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+            border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink-3); cursor: pointer;
         }
-        .photo-fab:hover,
-        .photo-tools.open .photo-fab { opacity: 1; background: rgba(255, 255, 255, .22); }
-        .photo-menu {
-            position: absolute;
-            top: 40px;
-            right: 0;
-            min-width: 150px;
-            padding: 6px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            box-shadow: 0 8px 24px rgba(0, 40, 75, .18);
+        .photo-fab:hover { color: var(--navy); border-color: var(--navy); }
+        .photo-menu, .photo-hint {
+            position: absolute; right: 0; top: 42px; z-index: 20; background: #fff; border: 1px solid var(--line);
+            border-radius: 12px; box-shadow: 0 8px 28px rgba(16, 32, 48, .12);
         }
-        .photo-menu[hidden] { display: none; }
-        .photo-hint {
-            position: absolute;
-            top: 40px;
-            right: 0;
-            white-space: nowrap;
-            padding: 8px 14px;
-            font-size: .82rem;
-            color: var(--text);
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            box-shadow: 0 8px 24px rgba(0, 40, 75, .18);
-            animation: hint-in .4s ease both;
-        }
-        .photo-hint::before {
-            content: "";
-            position: absolute;
-            top: -5px;
-            right: 12px;
-            width: 8px; height: 8px;
-            background: var(--surface);
-            border-left: 1px solid var(--line);
-            border-top: 1px solid var(--line);
-            transform: rotate(45deg);
-        }
-        .photo-hint[hidden] { display: none; }
-        @keyframes hint-in {
-            from { opacity: 0; transform: translateY(-4px); }
-            to { opacity: 1; transform: none; }
-        }
-        .photo-tool {
-            display: block;
-            width: 100%;
-            font-family: inherit;
-            font-size: .86rem;
-            font-weight: 500;
-            text-align: left;
-            color: var(--text);
-            padding: 8px 12px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            border-radius: 6px;
-        }
-        .photo-tool:hover { background: #f0f5fa; color: var(--brand); }
-        .photo-tool[hidden] { display: none; }
-        #photoReset { color: #b0483f; }
-        #photoReset:hover { background: #fbf1f0; color: #b0483f; }
+        .photo-menu { display: flex; flex-direction: column; padding: 6px; min-width: 160px; }
+        .photo-tool { border: 0; background: none; text-align: left; padding: 8px 12px; border-radius: 8px; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
+        .photo-tool:hover { background: var(--tint); color: var(--navy); }
+        .photo-hint { padding: 8px 12px; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
 
-        /* ===== 내비게이션 ===== */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--surface);
-            border-bottom: 1px solid var(--line);
-        }
-        nav ul {
-            display: flex;
-            gap: 4px;
-            list-style: none;
-            margin: 0;
-            padding: 8px 0;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-        nav ul::-webkit-scrollbar { display: none; }
-        nav .container { position: relative; }
-        nav .container::after {
-            content: "";
-            position: absolute;
-            top: 0; right: 0; bottom: 0;
-            width: 44px;
-            pointer-events: none;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--surface) 92%);
-            opacity: 0;
-            transition: opacity .2s;
-        }
-        nav .container.can-scroll::after { opacity: 1; }
-        body.photo-full nav .container::after {
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .9) 92%);
-        }
-        nav a {
-            display: block;
-            white-space: nowrap;
-            color: var(--muted);
-            text-decoration: none;
-            font-size: .94rem;
-            font-weight: 700;
-            padding: 8px 14px;
-            border-radius: 6px;
-        }
-        nav a:hover { color: var(--brand); background: #f0f5fa; }
-        nav a.active { color: #fff; background: var(--brand); }
+        /* 상단 사진 모드: 제목 위에 사진 띠 */
+        .photo-band { display: none; height: 200px; border-radius: var(--radius); background: var(--photo) center/cover; margin-bottom: 22px; box-shadow: var(--shadow); }
+        body.has-photo:not(.photo-full) .photo-band { display: block; }
+        /* 전체 배경 모드: 사진을 페이지 뒤에 고정하고 카드는 살짝 비치게 */
+        body.photo-full { background: transparent; }
+        body.photo-full::before { content: ""; position: fixed; inset: 0; z-index: -2; background: var(--photo) center/cover; }
+        body.photo-full::after { content: ""; position: fixed; inset: 0; z-index: -1; background: rgba(245, 246, 248, .6); }
+        body.photo-full .dh-sec, body.photo-full .dh-card-link { background: rgba(255, 255, 255, .84); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        body.photo-full .dhn { background: rgba(255, 255, 255, .88); }
 
-        /* ===== 본문 ===== */
-        main { padding: 28px 0 60px; }
-
-        #visitor-count {
-            padding: 12px 0 22px;
-            font-size: .92rem;
-            color: var(--muted);
+        .group-head { margin: 6px 0 18px; }
+        .group-head h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .group-head h1 small { font-size: 14px; font-weight: 400; color: var(--ink-3); }
+        .group-head a { font-size: 13.5px; color: var(--ink-3); text-decoration: none; }
+        .group-head a:hover { color: var(--navy); }
+        .group-sub { font-size: 14px; font-weight: 700; color: var(--ink-2); margin: 22px 0 10px; }
+        .lock-note { font-size: 13.5px; color: var(--ink-3); }
+        .lock-btn {
+            margin-top: 4px; align-self: flex-start; padding: 9px 16px; border: 0; border-radius: 10px; background: var(--navy); color: #fff;
+            font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
         }
-        .highlight-num {
-            color: var(--brand);
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .product-section {
-            display: none;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: clamp(20px, 3vw, 32px);
-        }
-        .product-section.active { display: block; }
-
-        .product-section h2 {
-            margin: 0 0 20px;
-            padding-bottom: 14px;
-            font-size: 1.3rem;
-            font-weight: 900;
-            letter-spacing: -.02em;
-            color: var(--brand-900);
-            border-bottom: 2px solid var(--line);
-        }
-
-        .product-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 8px;
-        }
-        .product-list li {
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            transition: border-color .2s, background .2s;
-        }
-        .product-list li:hover { border-color: var(--accent); background: #f7fbfe; }
-        .product-list a {
-            display: block;
-            padding: 13px 16px;
-            color: var(--brand);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: .95rem;
-        }
-        .product-list a[href="#"] { color: var(--muted); }
-
-        /* 서브 탭 */
-        .sub-tab-nav { display: flex; gap: 8px; margin-bottom: 18px; }
-        .sub-tab-btn {
-            font-family: inherit;
-            font-size: .9rem;
-            font-weight: 700;
-            padding: 8px 18px;
-            cursor: pointer;
-            color: var(--muted);
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 6px;
-        }
-        .sub-tab-btn:hover { color: var(--brand); }
-        .sub-tab-btn.active { color: #fff; background: var(--brand); border-color: var(--brand); }
-        .property-sub-content { display: none; }
-        .property-sub-content.active { display: block; }
+        .lock-btn:hover { background: var(--navy-d); }
 
         .scroll-to-top {
-            position: fixed;
-            bottom: 20px; right: 20px;
-            display: grid;
-            place-items: center;
-            width: 42px; height: 42px;
-            color: #fff;
-            text-decoration: none;
-            background: var(--brand);
-            border-radius: 50%;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(8px);
-            transition: opacity .25s, visibility .25s, transform .25s;
+            position: fixed; right: 20px; bottom: 20px; width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--navy);
+            border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center;
+            text-decoration: none; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s;
         }
-        .scroll-to-top.visible {
-            opacity: .85;
-            visibility: visible;
-            transform: none;
-        }
-        .scroll-to-top.visible:hover { opacity: 1; }
+        .scroll-to-top.visible { opacity: 1; pointer-events: auto; }
 
-        /* 비밀번호 입력 모달 */
-        .pw-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            display: grid;
-            place-items: center;
-            padding: 20px;
-            background: rgba(16, 35, 52, .45);
-            backdrop-filter: blur(3px);
-            -webkit-backdrop-filter: blur(3px);
-        }
+        /* 비밀번호 창 */
+        .pw-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(15, 35, 50, .45); display: flex; align-items: center; justify-content: center; padding: 20px; }
         .pw-overlay[hidden] { display: none; }
-        .pw-box {
-            width: min(100%, 320px);
-            padding: 24px 22px 20px;
-            background: var(--surface);
-            border-radius: 12px;
-            box-shadow: 0 16px 48px rgba(0, 30, 60, .25);
-            animation: hint-in .25s ease both;
-        }
-        .pw-box h3 {
-            margin: 0 0 4px;
-            font-size: 1.02rem;
-            font-weight: 700;
-            color: var(--brand-900);
-        }
-        .pw-box p {
-            margin: 0 0 14px;
-            font-size: .85rem;
-            color: var(--muted);
-        }
-        .pw-box input {
-            width: 100%;
-            padding: 10px 12px;
-            font-family: inherit;
-            font-size: 1rem;
-            letter-spacing: .2em;
-            color: var(--text);
-            border: 1.5px solid var(--line);
-            border-radius: 8px;
-        }
-        .pw-box input:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(0, 180, 216, .18);
-        }
-        .pw-error {
-            min-height: 18px;
-            margin: 6px 0 8px;
-            font-size: .8rem;
-            color: #c0392b;
-        }
-        .pw-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-        }
-        .pw-actions button {
-            font-family: inherit;
-            font-size: .9rem;
-            font-weight: 700;
-            padding: 8px 18px;
-            cursor: pointer;
-            border-radius: 8px;
-            border: 1px solid var(--line);
-            background: var(--surface);
-            color: var(--muted);
-        }
-        .pw-actions .pw-ok {
-            border-color: var(--brand);
-            background: var(--brand);
-            color: #fff;
-        }
-        .pw-actions .pw-ok:hover { background: var(--brand-900); }
-
-        @media (max-width: 640px) {
-            .header-inner { justify-content: flex-start; }
-            .product-list { grid-template-columns: 1fr; }
-        }
+        .pw-box { width: min(360px, 100%); background: #fff; border-radius: var(--radius); padding: 24px; box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
+        .pw-box h3 { margin: 0 0 4px; font-size: 17px; }
+        .pw-box p { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); }
+        .pw-box input { width: 100%; padding: 10px 12px; border: 1px solid #d3dae1; border-radius: 10px; font-size: 16px; }
+        .pw-box input:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(26, 82, 118, .14); }
+        .pw-error { min-height: 20px; margin-top: 6px; font-size: 13px; color: #b03a2e; }
+        .pw-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+        .pw-actions button { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .pw-actions .pw-ok { background: var(--navy); border-color: var(--navy); color: #fff; }
     </style>
 </head>
 <body>
+    <script src="js/site-menu.js"></script>
+    <script src="js/site-nav.js"></script>
 
-    <header>
-        <div class="container header-inner">
-            <h1>대한세무법인</h1>
-            <div class="photo-tools" id="photoTools">
-                <button type="button" class="photo-fab" id="photoToggle" title="배경사진 설정" aria-label="배경사진 설정" aria-expanded="false">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                        <circle cx="12" cy="13" r="4"/>
-                    </svg>
-                </button>
-                <div class="photo-hint" id="photoHint" hidden>추억사진을 올려 배경으로 꾸며보세요</div>
-                <div class="photo-menu" id="photoMenu" hidden>
-                    <button type="button" class="photo-tool" id="photoPick">배경사진 올리기</button>
-                    <button type="button" class="photo-tool" id="photoMode" hidden>전체 배경으로</button>
-                    <button type="button" class="photo-tool" id="photoReset" hidden>사진 지우기</button>
+    <main class="dh-page">
+        <div class="photo-band" aria-hidden="true"></div>
+
+        <!-- 홈: 주소에 #이 없을 때 — 분야별 전체 도구 모음 -->
+        <div id="homeView">
+            <div class="dh-hero">
+                <div>
+                    <h1>대한세무법인 세무 도구</h1>
+                    <p>회계·세무, 인사노무, 양도·상속·증여, 컨설팅 분야의 계산기와 서식 모음입니다.</p>
                 </div>
-                <input type="file" id="photoInput" accept="image/*" hidden>
+                <div class="home-side" id="photoTools">
+                    <span id="live-clock"></span>
+                    <button type="button" class="photo-fab" id="photoToggle" title="배경사진 설정" aria-label="배경사진 설정" aria-expanded="false">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                            <circle cx="12" cy="13" r="4"/>
+                        </svg>
+                    </button>
+                    <div class="photo-hint" id="photoHint" hidden>추억사진을 올려 배경으로 꾸며보세요</div>
+                    <div class="photo-menu" id="photoMenu" hidden>
+                        <button type="button" class="photo-tool" id="photoPick">배경사진 올리기</button>
+                        <button type="button" class="photo-tool" id="photoMode" hidden>전체 배경으로</button>
+                        <button type="button" class="photo-tool" id="photoReset" hidden>사진 지우기</button>
+                    </div>
+                    <input type="file" id="photoInput" accept="image/*" hidden>
+                </div>
             </div>
-        </div>
-    </header>
-
-    <nav>
-        <div class="container">
-            <ul>
-                <li><a href="javascript:void(0)" data-section="accounting" class="active" onclick="showSection('accounting', this)">회계와세무</a></li>
-                <li><a href="javascript:void(0)" data-section="business" onclick="showSection('business', this)">경영</a></li>
-                <li><a href="javascript:void(0)" data-section="hr" onclick="showSection('hr', this)">인사노무</a></li>
-                <li><a href="javascript:void(0)" data-section="property" onclick="showSection('property', this)">양도상속증여</a></li>
-                <li><a href="javascript:void(0)" data-section="consulting" onclick="showSection('consulting', this)">컨설팅</a></li>
-                <li><a href="javascript:void(0)" data-section="daehan" onclick="showSection('daehan', this)">대한세무법인</a></li>
-                <li><a href="javascript:void(0)" data-section="internal" onclick="showSection('internal', this)">내부결재문서</a></li>
-                <li><a href="https://daehantax.com/" target="_blank" rel="noopener">대한세무법인외부</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <main class="container">
-        <div id="visitor-count">
-            <span id="live-clock" class="highlight-num"></span>
+            <div class="dh-hub" id="hub"></div>
         </div>
 
-        <!-- 1. 회계와세무 -->
-        <section id="accounting" class="product-section active">
-            <h2>회계와세무</h2>
-            <ul class="product-list">
-                <li><a href="회계와세무/근로소득 원천징수.html">근로소득 원천징수 계산기</a></li>
-                <li><a href="회계와세무/종합소득세 계산기.html">종소세세율</a></li>
-                <li><a href="회계와세무/종합소득세 수정신고.html">종합소득세 수정신고 산출세액 비교</a></li>
-                <li><a href="회계와세무/조특법.html">조특법 감면</a></li>
-                <li><a href="회계와세무/limit_restricted_account.html">신규 법인 이체 한도 증액 가이드</a></li>
-                <li><a href="회계와세무/차용증.html">차용증 작성 프로그램</a></li>
-            </ul>
-        </section>
-
-        <!-- 2. 경영도우미 -->
-        <section id="business" class="product-section">
-            <h2>경영도우미</h2>
-            <ul class="product-list">
-                <li><a href="경영/고용및정책지원금.html">고용및정책지원금</a></li>
-                <li><a href="https://daehantax.github.io/dh-map/" target="_blank" rel="noopener">고객지도</a></li>
-                <li><a href="https://daehantax.github.io/Daehan-Tax-Corp---Smart-Policy-Fund-Matching/" target="_blank" rel="noopener">고객정책자금</a></li>
-            </ul>
-        </section>
-
-        <!-- 3. 인사노무도우미 -->
-        <section id="hr" class="product-section">
-            <h2>인사노무도우미</h2>
-            <ul class="product-list">
-                <li><a href="인사노무/calculator.html">임금·수당 계산기 (통상시급·가산수당·주휴·연차·최저임금)</a></li>
-                <li><a href="인사노무/contract.html">근로계약서 생성기 (5인 이상/미만)</a></li>
-                <li><a href="인사노무/rules.html">간이 취업규칙 생성기</a></li>
-            </ul>
-        </section>
-
-        <!-- 4. 재산도우미 -->
-        <section id="property" class="product-section">
-            <h2>재산도우미</h2>
-            <div class="sub-tab-nav">
-                <button class="sub-tab-btn active" onclick="showProperty(event, 'tax-calc')">양도 · 증여</button>
-                <a class="sub-tab-btn" style="text-decoration:none;display:inline-block" href="https://daehantax.github.io/inherit/">상속</a>
-                <button class="sub-tab-btn" onclick="showProperty(event, 'property-ref')">부동산 기준자료</button>
-            </div>
-
-            <div id="tax-calc" class="property-sub-content active">
-                <ul class="product-list">
-                    <li><a href="양도상속증여/양도·증여/양도세율.html">양도세율계산기</a></li>
-                    <li><a href="양도상속증여/양도·증여/취득세계산기.html">주택 취득세 계산기 (중과 판정)</a></li>
-                    <li><a href="양도상속증여/양도·증여/transferTaxAfterInheritance.html">상속후 양도세 계산하기</a></li>
-                    <li><a href="양도상속증여/양도·증여/totalPropertyClaim.html">종부세경정청구</a></li>
-                    <li><a href="양도상속증여/양도·증여/종부세_조정지역_경정청구.html">종부세 조정지역 중과 경정청구 점검 (2019~2022)</a></li>
-                    <li><a href="양도상속증여/양도·증여/부동산투자계산기.html">부동산 투자 수익 계산기</a></li>
-                    <li><a href="https://daehantax.github.io/lsj_workspace_youTuve/" target="_blank" rel="noopener">종부세계산기</a></li>
-                    <li><a href="https://tuzaga.com/" target="_blank" rel="noopener">당신의세무사</a></li>
-                    <li><a href="https://daehantax.github.io/property/" target="_blank" rel="noopener">당신의세무사2</a></li>
-                </ul>
-            </div>
-
-
-            <div id="property-ref" class="property-sub-content">
-                <ul class="product-list">
-                    <li><a href="양도상속증여/부동산기준자료/조정대상지역.html">조정대상지역 지정·해제 현황</a></li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- 5. 컨설팅 -->
-        <section id="consulting" class="product-section">
-            <h2>컨설팅</h2>
-            <ul class="product-list">
-                <li><a href="컨설팅/퇴직금한도계산.html">퇴직금한도계산</a></li>
-                <li><a href="컨설팅/퇴직소득세.html">퇴직소득세</a></li>
-                <li><a href="컨설팅/퇴직연금비교.html">퇴직연금비교</a></li>
-                <li><a href="컨설팅/정관.html">정관작성등</a></li>
-                <li><a href="컨설팅/퇴직연금도입규약.html">퇴직연금도입규약</a></li>
-                <li><a href="컨설팅/조세불복대리계약서.html">조세불복대리계약서 작성</a></li>
-            </ul>
-        </section>
-
-        <!-- 6. 대한세무법인 (비밀번호 보호 유지) -->
-        <section id="daehan" class="product-section">
-            <h2>대한세무법인 전용 (보수표 목록)</h2>
-            <ul class="product-list">
-                <li><a href="대한세무법인/세무대리 보수기준표.html">세무대리 보수기준표</a></li>
-                <li><a href="대한세무법인/신고대리 및 증명발급 보수표.html">신고대리 및 증명발급 보수표</a></li>
-                <li><a href="대한세무법인/보험, 작가 수수료 정산표.html">보험, 작가 수수료 정산표</a></li>
-                <li><a href="대한세무법인/불복청구 보수.html">불복청구 보수</a></li>
-                <li><a href="대한세무법인/제산제세 신고 및 조사대리 보수표.html">제산제세 신고 및 조사대리 보수표</a></li>
-                <li><a href="대한세무법인/세무상담·고문 및 조사대리 보수표.html">세무상담·고문 및 조사대리 보수표</a></li>
-                <li><a href="대한세무법인/pc방 조정료, 사업소득자 수수료 계산기.html">PC방 조정료 수수료 계산기</a></li>
-                <li><a href="대한세무법인/복싱장_태권도_보수기준표.html">복싱장 및 태권도 보수기준표</a></li>
-            </ul>
-        </section>
-
-        <!-- 7. 내부결재문서 (비밀번호 보호 유지) -->
-        <section id="internal" class="product-section">
-            <h2>내부결재문서</h2>
-            <ul class="product-list">
-                <li><a href="내부결재문서/pc방 매출 환산표.html">PC방 매출 환산표</a></li>
-                <li><a href="내부결재문서/조정료안내문.html">조정료안내문</a></li>
-                <li><a href="내부결재문서/종합소득세표지.html">종합소득세 표지</a></li>
-                <li><a href="내부결재문서/지출결의서.html">지출결의서</a></li>
-                <li><a href="내부결재문서/휴가서.html">휴가서</a></li>
-            </ul>
-        </section>
-
+        <!-- 분야 화면: index.html#hr 처럼 분야를 골랐을 때 -->
+        <div id="groupView" hidden></div>
     </main>
 
     <a href="#" class="scroll-to-top" aria-label="맨 위로">↑</a>
@@ -634,41 +167,90 @@
             });
         }
 
-        // ===== 섹션 전환 (대한세무법인 / 내부결재문서는 비밀번호 보호) =====
+        // ===== 분야 화면 (대한세무법인 / 내부결재문서는 비밀번호 보호) =====
         const SECTION_PW = { daehan: '06250625', internal: '0625' };
-        const SECTION_NAME = { daehan: '대한세무법인', internal: '내부결재문서' };
+        const MENU = window.DH_MENU;
+        window.DH_UNLOCKED = {};     // 이번에 비밀번호를 확인한 분야 (페이지를 떠나면 다시 묻습니다)
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-        async function showSection(sectionId, linkEl) {
-            if (SECTION_PW[sectionId]) {
-                let errorMsg = '';
-                while (true) {
-                    const pw = await askPassword(SECTION_NAME[sectionId], errorMsg);
-                    if (pw === null) return;
-                    if (pw === SECTION_PW[sectionId]) break;
-                    errorMsg = '비밀번호가 일치하지 않습니다.';
+        function itemLink(it, cls) {
+            const ext = DH_NAV.isExt(it.href);
+            return '<a class="' + cls + '" href="' + DH_NAV.url(it.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+                '<b>' + esc(it.t) + (ext ? ' ↗' : '') + '</b>' + (it.d ? '<span>' + esc(it.d) + '</span>' : '') + '</a>';
+        }
+
+        // 홈: 분야별 카드. 잠긴 분야는 목록 대신 「열기」 버튼만 보여 줌
+        function renderHub() {
+            document.getElementById('hub').innerHTML = MENU.map(g => {
+                let body;
+                if (g.locked) {
+                    body = '<div class="dh-list"><span class="lock-note">비밀번호가 필요한 메뉴입니다.</span>' +
+                        '<button type="button" class="lock-btn" data-open="' + g.key + '">열기</button></div>';
+                } else {
+                    let last = '';
+                    body = '<div class="dh-list">' + g.items.map(it => {
+                        const head = it.sub && it.sub !== last ? '<div class="dh-sub">' + esc(it.sub) + '</div>' : '';
+                        last = it.sub || last;
+                        return head + itemLink(it, 'dh-item');
+                    }).join('') + '</div>';
                 }
-                // 내부결재문서 안의 업로드 페이지에서 비밀번호를 다시 묻지 않도록 표시
-                if (sectionId === 'internal') sessionStorage.setItem('dh_internal_auth', '1');
+                return '<section class="dh-sec' + (g.locked ? ' locked' : '') + '"><h3><a href="#' + g.key + '">' + esc(g.name) + '</a><small>' + esc(g.desc) + '</small></h3>' + body + '</section>';
+            }).join('');
+        }
+
+        function renderGroup(g) {
+            let last = '', html = '<div class="group-head"><a href="#">← 전체 도구</a><h1>' + esc(g.name) + '<small>' + esc(g.desc) + '</small></h1></div>';
+            let open = false;
+            g.items.forEach(it => {
+                if ((it.sub || '') !== last || !open) {
+                    if (open) html += '</div>';
+                    if (it.sub) html += '<div class="group-sub">' + esc(it.sub) + '</div>';
+                    html += '<div class="dh-cards">'; open = true; last = it.sub || '';
+                }
+                html += itemLink(it, 'dh-card-link');
+            });
+            if (open) html += '</div>';
+            document.getElementById('groupView').innerHTML = html;
+        }
+
+        async function unlock(g) {
+            if (window.DH_UNLOCKED[g.key]) return true;
+            let errorMsg = '';
+            while (true) {
+                const pw = await askPassword(g.name, errorMsg);
+                if (pw === null) return false;
+                if (pw === SECTION_PW[g.key]) break;
+                errorMsg = '비밀번호가 일치하지 않습니다.';
             }
+            window.DH_UNLOCKED[g.key] = true;
+            // 내부결재문서 안의 업로드 페이지에서 비밀번호를 다시 묻지 않도록 표시
+            if (g.key === 'internal') sessionStorage.setItem('dh_internal_auth', '1');
+            return true;
+        }
 
-            document.querySelectorAll('.product-section').forEach(s => s.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
-
-            document.querySelectorAll('nav a[data-section]').forEach(a => a.classList.remove('active'));
-            const target = linkEl || document.querySelector('nav a[data-section="' + sectionId + '"]');
-            if (target) target.classList.add('active');
-
+        async function route() {
+            const key = location.hash.replace('#', '');
+            const g = MENU.find(x => x.key === key);
+            const home = document.getElementById('homeView'), view = document.getElementById('groupView');
+            if (!g) { home.hidden = false; view.hidden = true; return; }
+            if (g.locked && !(await unlock(g))) {
+                history.replaceState(null, '', location.pathname + location.search);
+                home.hidden = false; view.hidden = true; DH_NAV.render();
+                return;
+            }
+            renderGroup(g);
+            home.hidden = true; view.hidden = false;
+            DH_NAV.render();
             window.scrollTo(0, 0);
         }
 
-        // ===== 재산도우미 내부 탭 전환 =====
-        function showProperty(event, subId) {
-            document.querySelectorAll('.property-sub-content').forEach(c => c.classList.remove('active'));
-            document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
-
-            document.getElementById(subId).classList.add('active');
-            event.currentTarget.classList.add('active');
-        }
+        renderHub();
+        document.getElementById('hub').addEventListener('click', e => {
+            const b = e.target.closest('[data-open]');
+            if (b) location.hash = b.dataset.open;
+        });
+        window.addEventListener('hashchange', route);
+        route();
 
         // ===== 실시간 시계 (초 단위) =====
         function startClock() {
@@ -817,25 +399,10 @@
 
         window.addEventListener('load', startClock);
 
-        // ===== 모바일 내비: 옆으로 더 있으면 우측 페이드 표시 =====
-        (function () {
-            const wrap = document.querySelector('nav .container');
-            const list = document.querySelector('nav ul');
-            function update() {
-                const more = list.scrollWidth - list.clientWidth - list.scrollLeft > 4;
-                wrap.classList.toggle('can-scroll', more);
-            }
-            list.addEventListener('scroll', update, { passive: true });
-            window.addEventListener('resize', update);
-            update();
-        })();
-
         // ===== 맨 위로 버튼: 스크롤 후에만 표시 =====
         (function () {
             const btn = document.querySelector('.scroll-to-top');
-            function update() {
-                btn.classList.toggle('visible', window.scrollY > 160);
-            }
+            function update() { btn.classList.toggle('visible', window.scrollY > 160); }
             window.addEventListener('scroll', update, { passive: true });
             update();
         })();

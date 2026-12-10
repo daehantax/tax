@@ -5,37 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>조세특례제한법 제127조 중복지원 배제 체크리스트</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<script>/* 2026.12 공통 디자인: 파랑·보라 계열을 남색 한 가지로 맞춤 */
+(function(){var N={50:'#f1f6fa',100:'#e4eef5',200:'#c9dbe8',300:'#9fbdd2',400:'#5f91b3',500:'#2c6a94',600:'#1a5276',700:'#174867',800:'#123a54',900:'#0f2f44'};window.tailwind=window.tailwind||{};tailwind.config={theme:{extend:{colors:{blue:N,indigo:N,purple:N,violet:N,teal:N,sky:N},fontFamily:{sans:['Pretendard Variable','Pretendard','Malgun Gothic','sans-serif']}}}};})();</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800;900&display=swap');
-body{font-family:'Pretendard',sans-serif;background:#f8fafc;color:#1e293b}
-.chk-group{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:12px}
-.chk-group h3{font-size:11px;font-weight:900;color:#6366f1;text-transform:uppercase;letter-spacing:-0.5px;margin-bottom:10px}
+body{font-family:'Pretendard',sans-serif;background:#f8fafc;color:#1e303b}
+.chk-group{background:#fff;border:1px solid #e2ebf0;border-radius:16px;padding:16px;margin-bottom:12px}
+.chk-group h3{font-size:11px;font-weight:900;color:#2880b7;text-transform:uppercase;letter-spacing:-0.5px;margin-bottom:10px}
 .chk-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;cursor:pointer;transition:background .15s}
-.chk-item:hover{background:#f1f5f9}
-.chk-item input[type=checkbox]{accent-color:#4f46e5;width:16px;height:16px;flex-shrink:0}
-.chk-item label{font-size:13px;font-weight:600;color:#334155;cursor:pointer;line-height:1.4}
-.chk-item label .code{font-size:11px;font-weight:800;color:#6366f1;margin-right:4px}
+.chk-item:hover{background:#f1f6f9}
+.chk-item input[type=checkbox]{accent-color:#236f9e;width:16px;height:16px;flex-shrink:0}
+.chk-item label{font-size:13px;font-weight:600;color:#334855;cursor:pointer;line-height:1.4}
+.chk-item label .code{font-size:11px;font-weight:800;color:#2880b7;margin-right:4px}
 .warn-card{border-radius:12px;padding:14px 16px;margin-bottom:8px;border-left:4px solid;font-size:13px;font-weight:600;line-height:1.5}
 .warn-danger{background:#fef2f2;border-color:#ef4444;color:#991b1b}
 .warn-warn{background:#fffbeb;border-color:#f59e0b;color:#92400e}
 .warn-ok{background:#f0fdf4;border-color:#22c55e;color:#166534}
-.warn-info{background:#eff6ff;border-color:#3b82f6;color:#1e40af}
-.clause-acc{background:#fff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px;overflow:hidden}
-.clause-header{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;color:#1e293b;transition:background .15s}
+.warn-info{background:#f3f8fb;border-color:#2370a0;color:#1d5c84}
+.clause-acc{background:#fff;border:1px solid #e2ebf0;border-radius:12px;margin-bottom:8px;overflow:hidden}
+.clause-header{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;color:#1e303b;transition:background .15s}
 .clause-header:hover{background:#f8fafc}
 .clause-header .arrow{transition:transform .2s;font-size:12px;color:#94a3b8}
 .clause-header.open .arrow{transform:rotate(180deg)}
 .clause-body{display:none;padding:0 16px 16px;font-size:13px;line-height:1.7;color:#475569}
 .clause-body.open{display:block}
 .clause-body table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12px}
-.clause-body th{background:#f1f5f9;padding:8px 10px;text-align:left;font-weight:800;color:#475569;border:1px solid #e2e8f0}
-.clause-body td{padding:8px 10px;border:1px solid #e2e8f0}
-.owner-input{width:70px;padding:4px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;font-weight:700;text-align:center}
+.clause-body th{background:#f1f6f9;padding:8px 10px;text-align:left;font-weight:800;color:#475569;border:1px solid #e2ebf0}
+.clause-body td{padding:8px 10px;border:1px solid #e2ebf0}
+.owner-input{width:70px;padding:4px 8px;border:1px solid #e2ebf0;border-radius:6px;font-size:13px;font-weight:700;text-align:center}
 .badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;margin-right:4px}
 .badge-red{background:#fef2f2;color:#ef4444;border:1px solid #fee2e2}
 .badge-green{background:#f0fdf4;color:#22c55e;border:1px solid #dcfce7}
-.badge-blue{background:#eff6ff;color:#3b82f6;border:1px solid #dbeafe}
-.no-warn{text-align:center;padding:40px;color:#cbd5e1;font-weight:800;font-size:14px}
+.badge-blue{background:#f3f8fb;color:#2370a0;border:1px solid #e4eef5}
+.no-warn{text-align:center;padding:40px;color:#c7d5de;font-weight:800;font-size:14px}
 @media print{
 @page{size:A4;margin:12mm 15mm}
 body{background:#fff!important;font-size:11pt}
@@ -52,8 +54,12 @@ body{background:#fff!important;font-size:11pt}
 #print-header{display:flex!important}
 }
 </style>
+<link rel="stylesheet" href="../css/site.css">
+<!-- dh-recolored -->
 </head>
 <body class="py-6">
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
 <div class="max-w-7xl mx-auto px-4">
 
 <!-- 인쇄용 헤더 -->
@@ -527,7 +533,7 @@ renderClauses();
 <div class="print-only hidden mt-8 px-4" style="page-break-before:always">
 <h2 style="font-size:14pt;font-weight:900;margin-bottom:12px">제127조 전체 요약표</h2>
 <table style="width:100%;border-collapse:collapse;font-size:9pt">
-<tr style="background:#f1f5f9"><th style="padding:6px;border:1px solid #ccc">항</th><th style="padding:6px;border:1px solid #ccc">적용 대상</th><th style="padding:6px;border:1px solid #ccc">배제 방식</th><th style="padding:6px;border:1px solid #ccc">예외</th></tr>
+<tr style="background:#f1f6f9"><th style="padding:6px;border:1px solid #ccc">항</th><th style="padding:6px;border:1px solid #ccc">적용 대상</th><th style="padding:6px;border:1px solid #ccc">배제 방식</th><th style="padding:6px;border:1px solid #ccc">예외</th></tr>
 <tr><td style="padding:6px;border:1px solid #ccc">①</td><td style="padding:6px;border:1px solid #ccc">국가출연금·공사부담금 등으로 투자한 자산</td><td style="padding:6px;border:1px solid #ccc">출연금 등을 투자금액에서 차감</td><td style="padding:6px;border:1px solid #ccc">—</td></tr>
 <tr><td style="padding:6px;border:1px solid #ccc">②</td><td style="padding:6px;border:1px solid #ccc">§8의3③·§24·§26 / §19①+§29의4 / §26+§29의5 / §26+§30의4</td><td style="padding:6px;border:1px solid #ccc">하나만 선택</td><td style="padding:6px;border:1px solid #ccc">—</td></tr>
 <tr><td style="padding:6px;border:1px solid #ccc">③</td><td style="padding:6px;border:1px solid #ccc">§8의3③·§24 등 + §121의2·§121의4</td><td style="padding:6px;border:1px solid #ccc">내국인 지분비율만큼만 공제</td><td style="padding:6px;border:1px solid #ccc">—</td></tr>

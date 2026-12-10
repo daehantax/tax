@@ -7,16 +7,16 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
+            --primary: #216a97;
+            --primary-dark: #1f648f;
             --secondary: #64748b;
             --success: #10b981;
             --danger: #ef4444;
             --warning: #f59e0b;
             --bg: #f8fafc;
             --card: #ffffff;
-            --border: #e2e8f0;
-            --text-main: #1e293b;
+            --border: #e2ebf0;
+            --text-main: #1e303b;
             --text-sub: #64748b;
         }
 
@@ -31,7 +31,7 @@
         .app-header p { color: var(--text-sub); font-size: 1rem; }
 
         /* 탭 디자인 */
-        .tabs { display: flex; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 25px; }
+        .tabs { display: flex; background: #e2ebf0; padding: 4px; border-radius: 12px; margin-bottom: 25px; }
         .tab-btn { flex: 1; padding: 12px; border: none; background: none; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--secondary); transition: 0.3s; }
         .tab-btn.active { background: white; color: var(--primary); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
 
@@ -54,25 +54,25 @@
         .result-container { display: none; animation: slideUp 0.5s ease-out forwards; }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        .main-result-card { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; text-align: center; padding: 40px; }
+        .main-result-card { background: linear-gradient(135deg, #216a97, #1f648f); color: white; text-align: center; padding: 40px; }
         .main-result-card .label { font-size: 1rem; opacity: 0.9; margin-bottom: 10px; }
         .main-result-card .amount { font-size: 2.8rem; font-weight: 900; letter-spacing: -1px; }
 
         .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px; }
         .detail-item { background: white; padding: 20px; border-radius: 16px; border: 1px solid var(--border); }
-        .detail-header { display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
+        .detail-header { display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #f1f6f9; padding-bottom: 10px; }
         .detail-row { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 8px; }
         .val { font-weight: 700; color: var(--text-main); }
         .deduction { color: var(--danger); }
 
         /* 고소득 공식 */
-        .formula-box { background: #f1f5f9; padding: 15px; border-radius: 10px; font-size: 0.85rem; margin-top: 15px; border-left: 4px solid var(--secondary); }
+        .formula-box { background: #f1f6f9; padding: 15px; border-radius: 10px; font-size: 0.85rem; margin-top: 15px; border-left: 4px solid var(--secondary); }
 
         /* 보험 토글 스위치 */
         .insurance-toggle { display: flex; align-items: center; justify-content: space-between; padding: 12px; background: #f8fafc; border-radius: 10px; margin-bottom: 10px; }
         .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
         .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #c7d5de; transition: .4s; border-radius: 34px; }
         .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
         input:checked + .slider { background-color: var(--primary); }
         input:checked + .slider:before { transform: translateX(20px); }
@@ -110,7 +110,7 @@
             #print-meta h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
             #print-meta-line { font-size: 0.85rem; color: #333; margin-bottom: 12px; }
 
-            .card { box-shadow: none; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 12px; page-break-inside: avoid; }
+            .card { box-shadow: none; border: 1px solid #c7d5de; border-radius: 10px; padding: 14px; margin-bottom: 12px; page-break-inside: avoid; }
             .main-result-card { background: #fff !important; color: #111 !important; border: 2px solid var(--primary); padding: 16px; }
             .main-result-card .label { color: #333; opacity: 1; margin-bottom: 4px; }
             .main-result-card .amount { font-size: 1.9rem; color: var(--primary-dark); }
@@ -124,8 +124,12 @@
             @page { size: A4 portrait; margin: 12mm; }
         }
     </style>
+<link rel="stylesheet" href="../css/site.css">
+<!-- dh-recolored -->
 </head>
 <body>
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
 
 <div class="app-container">
     <header class="app-header">

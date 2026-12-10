@@ -10,7 +10,7 @@
 
   body {
     font-family: '맑은 고딕', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-    background: #dde3ea;
+    background: #dde5ea;
     display: flex;
     justify-content: center;
     padding: 60px 16px 40px 16px;
@@ -29,7 +29,7 @@
   }
   .btn-print {
     padding: 8px 20px;
-    background: #2c3e50;
+    background: #2c4250;
     color: white;
     border: none;
     border-radius: 5px;
@@ -42,7 +42,7 @@
     transition: background 0.2s;
     box-shadow: 0 2px 8px rgba(0,0,0,0.18);
   }
-  .btn-print:hover { background: #3a5068; }
+  .btn-print:hover { background: #344e5e; }
   .btn-reset {
     padding: 8px 16px;
     background: #6b7684;
@@ -103,18 +103,18 @@
   }
   .approval-table .a-head {
     font-weight: 600;
-    background: #e8f0fa;
+    background: #ebf2f7;
     padding: 3px 10px;
     letter-spacing: 2px;
     font-size: 8.5pt;
-    color: #2c3e50;
+    color: #2c4250;
   }
   .approval-table .a-label {
     font-weight: 600;
-    background: #e8f0fa;
+    background: #ebf2f7;
     padding: 5px 0;
     font-size: 8.5pt;
-    color: #2c3e50;
+    color: #2c4250;
     white-space: nowrap;
     width: 72px;
   }
@@ -159,7 +159,7 @@
     vertical-align: middle;
   }
   .lh {
-    background: #e8f0fa;
+    background: #ebf2f7;
     text-align: center;
     font-weight: 600;
     padding: 0 5px;
@@ -168,10 +168,10 @@
     letter-spacing: 1px;
     font-size: 9.5pt;
     line-height: 2.2;
-    color: #2c3e50;
+    color: #2c4250;
   }
   .cl {
-    background: #e8f0fa;
+    background: #ebf2f7;
     text-align: center;
     font-weight: 600;
     padding: 16px 6px;
@@ -179,7 +179,7 @@
     white-space: nowrap;
     letter-spacing: 1.5px;
     font-size: 9.5pt;
-    color: #2c3e50;
+    color: #2c4250;
   }
   .cv {
     padding: 14px 16px;
@@ -200,13 +200,13 @@
     border-left: 1px solid #b0b8c4;
   }
   .cl-in {
-    background: #e8f0fa;
+    background: #ebf2f7;
     text-align: center;
     font-weight: 600;
     padding: 16px 6px;
     white-space: nowrap;
     font-size: 9.5pt;
-    color: #2c3e50;
+    color: #2c4250;
     border-right: 1px solid #b0b8c4;
     flex-shrink: 0;
     width: 76px;
@@ -270,7 +270,7 @@
   }
   .days-badge {
     font-size: 9.5pt;
-    color: #1a5fa8;
+    color: #1c5a81;
     font-weight: 700;
     min-width: 14px;
     display: inline-block;
@@ -291,7 +291,7 @@
     padding: 4px 6px;
     border: 1px solid #b0b8c4;
     border-radius: 4px;
-    background: #f7faff;
+    background: #f9fbfd;
     color: #1a1a1a;
     font-size: 9.5pt;
     text-align: left;
@@ -306,8 +306,8 @@
     padding: 4px 10px;
     border: 1px solid #b0b8c4;
     border-radius: 4px;
-    background: #e8f0fa;
-    color: #2c3e50;
+    background: #ebf2f7;
+    color: #2c4250;
     font-size: 9.5pt;
     font-weight: 700;
     flex-shrink: 0;
@@ -396,7 +396,7 @@
     cursor: pointer;
     font-size: 13px;
     padding: 2px 2px;
-    color: #2c3e50;
+    color: #2c4250;
     line-height: 1;
     position: relative;
     z-index: 2;
@@ -409,7 +409,7 @@
   .period-sep { font-size: 12pt; color: #555; }
   .period-days {
     font-size: 9.5pt;
-    color: #1a5fa8;
+    color: #1c5a81;
     font-weight: 700;
     white-space: nowrap;
     min-width: 40px;
@@ -440,7 +440,7 @@
   }
   .add-period-btn.main {
     border-style: solid;
-    border-color: #2c3e50;
+    border-color: #2c4250;
     font-weight: 700;
   }
   .add-period-btn.half {
@@ -453,7 +453,7 @@
   .add-period-btn {
     background: transparent;
     border: 1px dashed #8995a4;
-    color: #2c3e50;
+    color: #2c4250;
     padding: 6px 14px;
     border-radius: 4px;
     cursor: pointer;
@@ -462,8 +462,8 @@
     transition: background 0.15s, border-color 0.15s;
   }
   .add-period-btn:hover {
-    background: #eef3fa;
-    border-color: #2c3e50;
+    background: #eff5f9;
+    border-color: #2c4250;
   }
 
   /* ── 성명 셀 ── */
@@ -543,14 +543,24 @@
       print-color-adjust: exact;
     }
     .lh, .cl, .cl-in, .approval-table .a-head, .approval-table .a-label {
-      background: #e8f0fa !important;
+      background: #ebf2f7 !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
   }
 </style>
+<link rel="stylesheet" href="../css/site.css">
+<style id="dh-skin">
+  /* 2026.12 공통 디자인에 맞춘 이 페이지 보정 (화면 전용) */
+  @media screen {
+  .toolbar{top:calc(var(--dhn-h,0px) + 14px)}
+  }
+</style>
+<!-- dh-recolored -->
 </head>
 <body>
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
 
 <!-- 툴바: 우상단 고정 -->
 <div class="toolbar">
@@ -694,7 +704,7 @@
     <!-- 긴급연락처 -->
     <tr>
       <td class="cl" colspan="2"
-          style="text-align:center; letter-spacing:1px; font-weight:600; background:#e8f0fa; color:#2c3e50;">
+          style="text-align:center; letter-spacing:1px; font-weight:600; background:#ebf2f7; color:#2c4250;">
         긴 급 연 락 처
       </td>
       <td class="cv" style="text-align:center;">

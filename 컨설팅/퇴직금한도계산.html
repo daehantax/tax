@@ -10,7 +10,7 @@
 :root{
   --black:#111;--dark:#333;--mid:#666;--light:#999;
   --line:#bbb;--line-h:#555;--bg:#f5f5f5;--white:#fff;
-  --warn:#7a1515;--ok:#145228;--blue:#1a3a6e;
+  --warn:#7a1515;--ok:#145228;--blue:#1f4d69;
 }
 body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--dark);font-size:15px;line-height:1.65;}
 
@@ -20,8 +20,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--dark
 .save-btns{display:flex;gap:8px;align-items:center;}
 .btn-save{background:var(--dark);color:var(--white);border:none;padding:8px 18px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
 .btn-save:hover{background:var(--black);}
-.btn-word{background:#1a4a7a;}
-.btn-word:hover{background:#122d58;}
+.btn-word{background:#215373;}
+.btn-word:hover{background:#183c52;}
 
 .wrap{max-width:820px;margin:0 auto;padding:22px 18px 50px;}
 
@@ -161,8 +161,25 @@ input:focus{border-color:var(--dark);background:var(--white);}
   @page{size:A4 portrait;margin:10mm 12mm;}
 }
 </style>
+<link rel="stylesheet" href="../css/site.css">
+<style id="dh-skin">
+  /* 2026.12 공통 디자인에 맞춘 이 페이지 보정 (화면 전용) */
+  @media screen {
+  :root{--bg:#f5f6f8;--line:#d3dae1;--blue:#1a5276}
+  .hdr{background:#fff;border-top:none;border-bottom:1px solid #e1e6eb}
+  .hdr-title{color:#1b2733;letter-spacing:-.02em}
+  .btn-calc,.btn-save,.btn-sv.pdf,.btn-s.pdf{background:#1a5276;border-radius:10px}
+  .btn-calc:hover,.btn-save:hover,.btn-sv.pdf:hover,.btn-s.pdf:hover{background:#123a54}
+  .btn-word,.btn-sv.word,.btn-s.word{background:#fff;color:#1a5276;border:1px solid #d3dae1;border-radius:10px}
+  .btn-word:hover,.btn-sv.word:hover,.btn-s.word:hover{background:#f1f6fa}
+  .tbtn.on,.sbtn.on{background:#1a5276;border-color:#1a5276}
+  }
+</style>
+<!-- dh-recolored -->
 </head>
 <body>
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
 
 <div class="hdr">
   <div>

@@ -54,13 +54,32 @@
         #result {
             margin-top: 20px;
             padding: 15px;
-            background-color: #e7f3fe;
+            background-color: #edf4f8;
             border-radius: 4px;
             display: none;
         }
     </style>
+<link rel="stylesheet" href="../../css/site.css">
+<style id="dh-skin">
+  /* 2026.12 공통 디자인에 맞춘 이 페이지 보정 (화면 전용) */
+  @media screen {
+  *{box-sizing:border-box}
+  body{padding:28px 16px 56px;color:var(--ink)}
+  .container{max-width:560px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  h1{color:var(--ink);font-size:22px;letter-spacing:-.02em;margin-top:0}
+  label{font-size:14px;font-weight:700;color:var(--ink-2)}
+  input[type="text"]{padding:10px 12px;border:1px solid #d3dae1;border-radius:10px;font-size:16px}
+  input[type="text"]:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(26,82,118,.14)}
+  button{padding:13px;border-radius:11px;background-color:var(--navy);font-weight:700}
+  button:hover{background-color:var(--navy-d)}
+  #result{background-color:var(--tint);border-radius:12px}
+  }
+</style>
+<!-- dh-recolored -->
 </head>
 <body>
+<script src="../../js/site-menu.js"></script>
+<script src="../../js/site-nav.js"></script>
     <div class="container">
         <h1>부동산 투자 계산기</h1>
         <div class="form-group">

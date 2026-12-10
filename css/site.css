@@ -1,0 +1,115 @@
+/*
+ * 사이트 공통 디자인 — 2026.12 정리 (daehantax.github.io/property 와 같은 원칙)
+ * 원칙: 색은 남색 한 가지(강조) + 회색 단계, 선은 얇게, 여백은 넉넉하게.
+ * 모든 페이지가 이 파일을 불러옵니다. 상단 메뉴(.dhn)는 js/site-nav.js 가 그립니다.
+ */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+:root {
+  --navy: #1a5276; --navy-d: #123a54; --bg: #f5f6f8; --line: #e1e6eb;
+  --ink: #1b2733; --ink-2: #47606f; --ink-3: #74869a;
+  --tint: #f1f6fa; --radius: 14px;
+  --shadow: 0 1px 2px rgba(16, 32, 48, .04), 0 4px 16px rgba(16, 32, 48, .04);
+  --dh-font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Malgun Gothic', '맑은 고딕', 'Noto Sans KR', sans-serif;
+}
+
+/* ── 화면에서만: 글꼴·바탕 통일 (인쇄 서식은 건드리지 않음) ── */
+@media screen {
+  body { font-family: var(--dh-font); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  button, input, select, textarea { font-family: inherit; }
+}
+
+/* ── 상단 메뉴: 흰 바탕 · 1단 분야(밑줄 탭) · 2단 도구(알약 버튼) ── */
+.dhn {
+  all: initial; display: block; box-sizing: border-box; width: 100%; position: absolute; top: 0; left: 0;
+  font-family: var(--dh-font); font-size: 16px; line-height: 1.6; letter-spacing: -0.01em;
+  background: #fff; color: var(--ink); padding: 0 28px; border-bottom: 1px solid var(--line);
+  z-index: 5; text-align: left;
+}
+.dhn *, .dhn *::before, .dhn *::after { box-sizing: border-box; }
+.dhn a, .dhn a:hover, .dhn a:visited { text-decoration: none; }
+.dhn-top { display: flex; align-items: center; justify-content: space-between; }
+.dhn-brand {
+  font-size: 18px; font-weight: 800; padding: 16px 0 8px; display: flex; align-items: baseline; gap: 10px;
+  color: var(--ink); letter-spacing: -0.02em;
+}
+.dhn-brand small { font-weight: 400; color: var(--ink-3); font-size: 13px; }
+.dhn-toggle { display: none; }
+.dhn-groups { display: flex; gap: 2px; flex-wrap: wrap; align-items: flex-end; margin: 0 -12px; }
+.dhn-group {
+  display: inline-flex; align-items: center; gap: 5px; padding: 10px 12px 11px; cursor: pointer;
+  color: var(--ink-2); font-size: 15.5px; font-weight: 700; border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.dhn-group:hover { color: var(--navy); }
+.dhn-group.on { color: var(--navy); border-bottom-color: var(--navy); }
+.dhn-group i {
+  width: 11px; height: 12px; display: inline-block; opacity: .45;
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 24'%3E%3Cpath d='M5 10V7a6 6 0 0 1 12 0v3' fill='none' stroke='%2347606f' stroke-width='2.6'/%3E%3Crect x='2' y='10' width='18' height='13' rx='3' fill='%2347606f'/%3E%3C/svg%3E");
+}
+.dhn-ext { margin-left: auto; font-weight: 400; font-size: 14px; color: var(--ink-3); }
+.dhn-tools {
+  display: flex; gap: 6px; flex-wrap: wrap; align-items: center; background: #fafbfc;
+  margin: 0 -28px; padding: 10px 28px; border-top: 1px solid var(--line);
+}
+.dhn-tool {
+  display: inline-block; padding: 6px 14px; border-radius: 999px; color: var(--ink-2);
+  font-size: 14px; font-weight: 600; line-height: 1.4;
+}
+.dhn-tool:hover { background: #eef2f6; color: var(--navy); }
+.dhn-tool.active { background: var(--navy); color: #fff; }
+
+@media (max-width: 860px) {
+  .dhn { padding: 0 16px; }
+  .dhn-toggle {
+    display: inline-block; background: #fff; color: var(--ink-2); border: 1px solid var(--line);
+    border-radius: 9px; padding: 6px 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .dhn-brand { font-size: 17px; padding: 13px 0; }
+  .dhn-brand small { display: none; }
+  .dhn-groups, .dhn-tools { display: none; }
+  .dhn.open .dhn-groups { display: flex; margin: 0 -8px; padding-bottom: 6px; }
+  .dhn.open .dhn-tools { display: flex; margin: 0 -16px; padding: 10px 16px; }
+  .dhn-group { padding: 8px 8px 9px; font-size: 14.5px; }
+  .dhn-ext { margin-left: 0; }
+}
+@media screen { html.dh-has-nav { padding-top: var(--dhn-h, 100px); } }
+@media print { .dhn { display: none !important; } }
+
+/* ── 홈·분야 화면에서 쓰는 카드 묶음 ── */
+.dh-page { max-width: 1200px; margin: 0 auto; padding: 28px 28px 56px; color: var(--ink); font-size: 16px; line-height: 1.6; letter-spacing: -0.01em; }
+@media (max-width: 860px) { .dh-page { padding: 18px 16px 40px; } }
+.dh-hero { margin: 6px 0 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.dh-hero h1 { margin: 0; font-size: 26px; color: var(--ink); letter-spacing: -0.03em; }
+.dh-hero p { margin: 4px 0 0; font-size: 14.5px; color: var(--ink-2); max-width: 760px; }
+.dh-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.dh-sec {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 14px;
+  box-shadow: var(--shadow);
+}
+.dh-sec h3 { margin: 0 0 12px; font-size: 17px; color: var(--ink); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; letter-spacing: -0.02em; }
+.dh-sec h3 a { color: inherit; text-decoration: none; }
+.dh-sec h3 a:hover { color: var(--navy); }
+.dh-sec h3 small { font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.dh-sub { margin: 12px 0 2px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+.dh-list { display: flex; flex-direction: column; }
+.dh-item {
+  display: flex; flex-direction: column; gap: 1px; padding: 10px 12px; margin: 0 -12px; border-radius: 10px;
+  text-decoration: none; color: inherit; background: transparent; border: none; font: inherit; text-align: left; cursor: pointer;
+}
+.dh-item:hover { background: var(--tint); }
+.dh-item b { font-size: 15px; color: var(--navy); font-weight: 700; }
+.dh-item span { font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+.dh-sec.locked { background: #fbfcfd; }
+.dh-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.dh-card-link {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
+}
+.dh-card-link b { font-size: 16px; color: var(--navy); }
+.dh-card-link span { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+.dh-card-link em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--navy); margin-top: auto; }
+.dh-card-link:hover { border-color: var(--navy); box-shadow: 0 2px 8px rgba(26, 82, 118, .15); }
+
+[hidden] { display: none !important; }
+.dh-hub { align-items: start; }
