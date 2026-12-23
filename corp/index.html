@@ -8,7 +8,7 @@
 <meta property="og:title" content="법인설립 의뢰서 작성">
 <meta property="og:description" content="시간 나실 때 작성하시고 PDF로 보내 주세요. 대한세무법인">
 <link rel="stylesheet" href="../css/site.css">
-<link rel="stylesheet" href="corp.css?v=2">
+<link rel="stylesheet" href="corp.css?v=3">
 </head>
 <!-- 고객용 화면: 상단 메뉴(site-nav.js)를 일부러 넣지 않았습니다. -->
 <body data-mode="client">
@@ -16,11 +16,15 @@
   <header class="head">
     <p class="brand">대한세무법인</p>
     <h1>법인설립 의뢰서</h1>
-    <p>아는 것부터 적어 주세요. 쓰던 내용은 이 기기에 자동으로 저장되어 나중에 이어서 쓸 수 있습니다.</p>
+    <p>아는 것부터 적어 주세요. 쓰던 내용은 이 기기에 저장되므로 나중에 이어서 쓸 수 있습니다.</p>
   </header>
   <div id="kakao" class="note warn" hidden>
     <p>카카오톡 안에서는 PDF 저장이 안 될 수 있습니다. 작성 전에 인터넷 앱으로 열어 주세요.</p>
     <a id="kakaoOpen" class="btn">인터넷 앱으로 열기</a>
+  </div>
+  <div id="draft" class="note warn" hidden>
+    <p>이 기기에 전에 쓰던 내용이 있습니다.</p>
+    <div class="row"><button type="button" class="btn" id="draftLoad">이어서 쓰기</button><button type="button" class="btn" id="draftDrop">지우고 새로 쓰기</button></div>
   </div>
   <form id="form" novalidate autocomplete="off"></form>
   <section class="card" id="finish">
@@ -42,7 +46,7 @@
 </main>
 <script src="vendor/html2canvas.min.js"></script>
 <script src="vendor/jspdf.umd.min.js"></script>
-<script src="check.js?v=2"></script>
-<script src="corp.js?v=2"></script>
+<script src="check.js?v=3"></script>
+<script src="corp.js?v=3"></script>
 </body>
 </html>
