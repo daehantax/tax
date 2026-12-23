@@ -1,605 +1,113 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>제산제세 신고 및 조사대리 보수표 (VAT 별도)</title>
-    <style>
-        body {
-            font-family: 'Malgun Gothic', Arial, sans-serif;
-            margin: 20px;
-            background-color: #f8f9fa;
-        }
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        }
-        .tables-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            align-items: stretch;
-        }
-        .table-section {
-            flex: 1;
-            position: relative;
-        }
-        .unit-label {
-            position: absolute;
-            top: 15px;
-            right: 0;
-            font-size: 14px;
-            color: #666;
-            background-color: white;
-            padding: 5px 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            z-index: 10;
-        }
-        h1 {
-            text-align: center;
-            color: #2c4250;
-            margin-bottom: 10px;
-            font-size: 22px;
-            font-weight: bold;
-        }
-        h1 .vat-text {
-            font-size: 14px;
-            font-weight: normal;
-        }
-        h2 {
-            color: #344e5e;
-            margin-top: 5px;
-            margin-bottom: 8px;
-            font-size: 16px;
-            padding: 8px;
-            border-bottom: 2px solid #216996;
-            cursor: pointer;
-            user-select: none;
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        h2:hover {
-            background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-        h2::after {
-            content: '▼';
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            transition: transform 0.3s ease;
-            font-size: 16px;
-            color: #216996;
-        }
-        h2.collapsed::after {
-            transform: translateY(-50%) rotate(-90deg);
-        }
-        .table-content {
-            transition: all 0.3s ease;
-            overflow: hidden;
-        }
-        .table-content.hidden {
-            max-height: 0;
-            opacity: 0;
-            margin-bottom: 0;
-        }
-        table {
-            width: 100%;
-            max-width: 550px;
-            margin: 0 auto;
-            border-collapse: collapse;
-            margin-bottom: 15px;
-            border: 2px solid #ecf0f1;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        th, td {
-            padding: 4px 2px;
-            text-align: center;
-            border: 1px solid #ecf0f1;
-            font-size: 11px;
-        }
-        th {
-            background: #1a5377;
-            color: white;
-            font-weight: bold;
-            font-size: 12px;
-            padding: 4px 3px;
-        }
-        td {
-            font-size: 11px;
-        }
-        .table-section:first-child td:nth-child(3),
-        .table-section:first-child td:nth-child(4),
-        .table-section:first-child td:nth-child(5) {
-            text-align: right;
-        }
-        .table-section:last-child td:nth-child(3),
-        .table-section:last-child td:nth-child(4),
-        .table-section:last-child td:nth-child(5) {
-            text-align: right;
-        }
-        .center-text {
-            text-align: center !important;
-        }
-        tr:nth-child(even) {
-            background-color: #f8f9fa;
-        }
-        tr:hover {
-            background-color: #e9f2f7;
-            transition: all 0.3s ease;
-        }
-        .highlight {
-            background-color: #fff3e0 !important;
-            font-weight: bold;
-        }
-        .blue-text {
-            color: #216996;
-            font-weight: bold;
-        }
-        .icon {
-            font-size: 20px;
-            margin-right: 8px;
-        }
-        th[rowspan="2"] {
-            font-size: 17px;
-        }
-        .note {
-            margin-top: 8px;
-            font-size: 11px;
-            color: #555;
-            line-height: 1.2;
-            font-weight: bold;
-        }
-
-        /* 모바일 반응형 스타일 */
-        @media (max-width: 768px) {
-            body {
-                margin: 5px;
-            }
-            .container {
-                padding: 15px;
-            }
-            .tables-container {
-                flex-direction: column;
-                gap: 15px;
-            }
-            h1 {
-                font-size: 22px;
-                margin-bottom: 15px;
-            }
-            h1 .vat-text {
-                font-size: 14px;
-            }
-            h2 {
-                font-size: 18px;
-                padding: 10px;
-            }
-            .unit-label {
-                position: static;
-                display: inline-block;
-                margin-bottom: 10px;
-                font-size: 12px;
-            }
-            
-            /* 테이블 가로 스크롤 */
-            .table-wrapper {
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-                margin: 0 -15px;
-                padding: 0 15px;
-                box-sizing: border-box;
-                width: calc(100vw - 40px);
-            }
-            
-            table {
-                min-width: 500px;
-                width: 500px;
-                margin: 0;
-                display: table;
-                table-layout: fixed;
-            }
-            
-            /* 컬럼별 정확한 너비 설정 */
-            th:nth-child(1), td:nth-child(1) {
-                width: 15%;
-            }
-            th:nth-child(2), td:nth-child(2) {
-                width: 20%;
-            }
-            th:nth-child(3), td:nth-child(3) {
-                width: 20%;
-            }
-            th:nth-child(4), td:nth-child(4) {
-                width: 20%;
-            }
-            th:nth-child(5), td:nth-child(5) {
-                width: 25%;
-            }
-            
-            th, td {
-                padding: 8px 2px;
-                font-size: 13px;
-                white-space: nowrap;
-                border-right: 1px solid #ecf0f1;
-            }
-            th {
-                font-size: 14px;
-                padding: 6px 2px;
-            }
-            td {
-                font-size: 13px;
-            }
-            
-            th:last-child, td:last-child {
-                border-right: 2px solid #ecf0f1;
-            }
-            
-            .note {
-                font-size: 13px;
-                margin: 0 -15px;
-                padding: 0 15px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            body {
-                margin: 0;
-                padding: 5px;
-            }
-            .container {
-                padding: 10px;
-                margin: 0;
-                border-radius: 10px;
-            }
-            h1 {
-                font-size: 20px;
-            }
-            h1 .vat-text {
-                font-size: 12px;
-            }
-            h2 {
-                font-size: 16px;
-                padding: 8px;
-            }
-            
-            .table-wrapper {
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-                margin: 0 -10px;
-                padding: 0 10px;
-                width: calc(100vw - 20px);
-                box-sizing: border-box;
-            }
-            
-            table {
-                min-width: 480px;
-                width: 480px;
-                margin: 0;
-                display: table;
-                table-layout: fixed;
-            }
-            
-            /* 더 작은 화면에서의 컬럼 너비 */
-            th:nth-child(1), td:nth-child(1) {
-                width: 12%;
-            }
-            th:nth-child(2), td:nth-child(2) {
-                width: 23%;
-            }
-            th:nth-child(3), td:nth-child(3) {
-                width: 20%;
-            }
-            th:nth-child(4), td:nth-child(4) {
-                width: 20%;
-            }
-            th:nth-child(5), td:nth-child(5) {
-                width: 25%;
-            }
-            
-            th, td {
-                padding: 6px 1px;
-                font-size: 12px;
-                border-right: 1px solid #ecf0f1;
-            }
-            th {
-                font-size: 13px;
-                padding: 5px 1px;
-            }
-            td {
-                font-size: 12px;
-            }
-            
-            th:last-child, td:last-child {
-                border-right: 2px solid #ecf0f1;
-                padding-right: 2px;
-            }
-            
-            .note {
-                font-size: 12px;
-                margin: 0 -10px;
-                padding: 0 10px;
-            }
-        }
-
-        /* 데스크톱 확대 스타일 */
-        @media (min-width: 1024px) {
-            .container {
-                max-width: 900px;
-                padding: 40px;
-                transform: scale(1.2);
-                transform-origin: top center;
-                margin-top: 20px;
-                margin-bottom: 50px;
-            }
-            
-            h1 {
-                font-size: 28px;
-                margin-bottom: 20px;
-            }
-            
-            h1 .vat-text {
-                font-size: 18px;
-            }
-            
-            h2 {
-                font-size: 20px;
-                padding: 12px;
-                margin-top: 10px;
-                margin-bottom: 15px;
-            }
-            
-            th, td {
-                padding: 8px 6px;
-                font-size: 14px;
-            }
-            
-            th {
-                font-size: 16px;
-                padding: 8px 8px;
-            }
-            
-            table {
-                max-width: 650px;
-                margin-bottom: 20px;
-            }
-            
-            .note {
-                font-size: 14px;
-                margin-top: 15px;
-                line-height: 2.2;
-            }
-            
-            /* 번호별 줄바꿈 처리 */
-            .note br {
-                display: block;
-                margin-bottom: 10px;
-            }
-            
-            .tables-container {
-                gap: 25px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>재산제세 신고 및 조사대리 보수표 (VAT 별도)</title>
 <link rel="stylesheet" href="../css/site.css">
-<!-- dh-recolored -->
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); line-height: 1.6; word-break: keep-all; }
+.fee { max-width: 1000px; margin: 0 auto; padding: 28px 20px 60px; }
+.fee h1 { margin: 0; font-size: 25px; letter-spacing: -.03em; }
+.fee h1 + p { margin: 4px 0 20px; color: var(--ink-2); font-size: 15px; }
+.box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin-bottom: 20px; }
+.box h2 { margin: 0 0 14px; font-size: 20px; }
+.inputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.inputs label { font-size: 14px; font-weight: 700; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; }
+.inputs .main { grid-column: 1 / -1; font-size: 15px; }
+.inputs input, .inputs select { width: 100%; padding: 11px 12px; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid #c5ced7; border-radius: 9px; }
+.inputs .main input { font-size: 22px; font-weight: 700; text-align: right; }
+.inputs small { font-weight: 400; color: var(--ink-2); font-size: 14px; min-height: 21px; text-align: right; }
+.result { margin: 16px 0 22px; padding: 16px 18px; background: var(--tint); border-radius: 10px; }
+.result p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+.fees { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0; }
+.fees div span { display: block; font-size: 14px; color: var(--ink-2); }
+.fees div b { display: block; font-size: 21px; font-variant-numeric: tabular-nums; }
+.fees div:last-child b { color: var(--navy); }
+.fees div small { font-size: 13px; color: var(--ink-2); }
+.scroll { overflow-x: auto; }
+table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+caption { text-align: right; font-size: 13.5px; color: var(--ink-2); padding-bottom: 6px; }
+th, td { border: 1px solid var(--line); padding: 9px 12px; }
+th { background: #eef3f7; font-weight: 700; }
+td { text-align: right; } td.c { text-align: center; }
+tr.on td { background: #fff3d6; font-weight: 700; }
+.memo { margin: 12px 0 0; padding: 0; list-style: none; font-size: 14.5px; color: var(--ink-2); }
+@media (max-width: 600px) {
+  .box { padding: 18px 14px; } .inputs { grid-template-columns: 1fr; }
+  .fees { grid-template-columns: 1fr; gap: 8px; } .fees div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; } .fees div small { grid-column: 2; text-align: right; }
+}
+@media print { .inputs, .fee h1 + p { display: none; } .fee { padding: 0; } .box { box-shadow: none; break-inside: avoid; } }
+</style>
 </head>
 <body>
 <script src="../js/site-menu.js"></script>
 <script src="../js/site-nav.js"></script>
-    <div class="container">
-        <h1>제산제세 신고 및 조사대리 보수표 <span class="vat-text">(VAT 별도)</span></h1>
-        
-        <div class="tables-container">
-            <div class="table-section">
-                <h2 onclick="toggleTable('transfer-tax')">양도세</h2>
-                <div class="table-content" id="transfer-tax">
-                    <div class="unit-label">단위:원</div>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th colspan="2" rowspan="2">기준액 (양도가액)</th>
-                                    <th colspan="3">보수액</th>
-                                </tr>
-                                <tr>
-                                    <th>신고대리</th>
-                                    <th>조사대리</th>
-                                    <th>통합</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>-</td>
-                                    <td>3억원 미만</td>
-                                    <td>300,000</td>
-                                    <td>1,000,000</td>
-                                    <td>1,300,000</td>
-                                </tr>
-                                <tr>
-                                    <td>3억원 이상</td>
-                                    <td>5억원 미만</td>
-                                    <td>400,000</td>
-                                    <td>2,000,000</td>
-                                    <td>2,400,000</td>
-                                </tr>
-                                <tr>
-                                    <td>5억원 이상</td>
-                                    <td>10억원 미만</td>
-                                    <td>500,000</td>
-                                    <td>3,000,000</td>
-                                    <td>3,500,000</td>
-                                </tr>
-                                <tr>
-                                    <td>10억원 이상</td>
-                                    <td>20억원 미만</td>
-                                    <td>1,000,000</td>
-                                    <td>4,000,000</td>
-                                    <td>5,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>20억원 이상</td>
-                                    <td>30억원 미만</td>
-                                    <td>2,000,000</td>
-                                    <td>5,000,000</td>
-                                    <td>7,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>30억원 이상</td>
-                                    <td>50억원 미만</td>
-                                    <td>5,000,000</td>
-                                    <td>10,000,000</td>
-                                    <td>15,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>50억원 이상</td>
-                                    <td>100억원 미만</td>
-                                    <td>10,000,000</td>
-                                    <td>30,000,000</td>
-                                    <td>40,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>100억원 이상</td>
-                                    <td>-</td>
-                                    <td class="center-text">협 의</td>
-                                    <td class="center-text">협 의</td>
-                                    <td class="center-text">협 의</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="note">
-                        ① 사전 컨설팅/조세감면/재개발·재건축/상가주택/비사업목적 검토시 50% ~ 300% 가산<br>
-                        ② 양도소득 구분대상 물건이 5개 이상일 경우 50%, 10개 이상일 경우 100% 가산<br>
-                        ③ 기장거래처 10% ~ 50% 경감
-                    </div>
-                </div>
-            </div>
+<main class="fee">
+  <h1>재산제세 신고 및 조사대리 보수표</h1>
+  <p>기준액을 넣으면 보수가 계산되고, 아래 표에서 해당 구간이 표시됩니다. 보수표 금액은 부가가치세 별도입니다.</p>
+  <div id="app"></div>
+</main>
+<script>
+/* ===== 보수표: 금액이 바뀌면 여기만 고치면 계산과 표가 함께 바뀝니다 =====
+   rows: [구간 상한(억원, 미만), 신고대리, 조사대리]  통합 = 신고대리 + 조사대리
+   상한이 없는 100억원 이상은 협의
+   add : 가산 항목 [이름, 선택할 수 있는 비율(%)] */
+const range = (a, b) => { const r = []; for (let i = a; i <= b; i += 10) r.push(i); return r; };
+const FEES = [
+  { id: 'transfer', name: '양도세', base: '양도가액',
+    rows: [[3, 300000, 1000000], [5, 400000, 2000000], [10, 500000, 3000000], [20, 1000000, 4000000], [30, 2000000, 5000000], [50, 5000000, 10000000], [100, 10000000, 30000000]],
+    add: [['컨설팅·감면·재개발·상가주택·비사업목적 검토', range(50, 300)], ['양도 물건 수', [50, 100], ['5개 이상 (50%)', '10개 이상 (100%)']]],
+    memo: ['① 사전 컨설팅/조세감면/재개발·재건축/상가주택/비사업목적 검토시 50% ~ 300% 가산', '② 양도소득 구분대상 물건이 5개 이상일 경우 50%, 10개 이상일 경우 100% 가산', '③ 기장거래처 10% ~ 50% 경감'] },
+  { id: 'inherit', name: '상속·증여세', base: '상속·증여 재산 기준액',
+    rows: [[5, 1000000, 1000000], [10, 2000000, 2000000], [20, 4000000, 4000000], [40, 7000000, 7000000], [60, 11000000, 11000000], [80, 16000000, 16000000], [100, 22000000, 22000000]],
+    add: [['컨설팅·조세감면·세액공제 검토', range(50, 200)], ['주식평가·금융자산 사용처 소명', range(100, 200)]],
+    memo: ['① 사전 컨설팅 및 조세감면, 세액공제 검토 및 적용시 50% ~ 200% 가산', '② 기장거래처 10% ~ 50% 경감', '③ 주식평가 및 금융자산사용처 소명시 100% ~ 200% 가산'] }
+];
+const EOK = 100000000, n = v => v.toLocaleString('ko-KR');
+const toNum = s => Number(s.replace(/[^\d]/g, '').slice(0, 14)) || 0;
+function korean(v) {
+  const e = Math.floor(v / EOK), m = Math.floor(v % EOK / 10000), w = v % 10000;
+  return [e && n(e) + '억', m && n(m) + '만', w && n(w)].filter(Boolean).join(' ') + '원';
+}
+const findRow = (f, v) => { const i = f.rows.findIndex(r => v < r[0] * EOK); return i < 0 ? f.rows.length : i; };
+// 보수 = 표 금액 × (100% + 가산율 합계) × (100% - 경감율)
+const fee = (base, add, cut) => Math.round(base * (100 + add) * (100 - cut) / 10000);
 
-            <div class="table-section">
-                <h2 onclick="toggleTable('inheritance-gift-tax')">상속 증여세</h2>
-                <div class="table-content" id="inheritance-gift-tax">
-                    <div class="unit-label">단위:원</div>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th colspan="2" rowspan="2">기준액</th>
-                                    <th colspan="3">보수액</th>
-                                </tr>
-                                <tr>
-                                    <th>신고대리</th>
-                                    <th>조사대리</th>
-                                    <th>통합</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>-</td>
-                                    <td>5억원 미만</td>
-                                    <td>1,000,000</td>
-                                    <td>1,000,000</td>
-                                    <td>2,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>5억원 이상</td>
-                                    <td>10억원 미만</td>
-                                    <td>2,000,000</td>
-                                    <td>2,000,000</td>
-                                    <td>4,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>10억원 이상</td>
-                                    <td>20억원 미만</td>
-                                    <td>4,000,000</td>
-                                    <td>4,000,000</td>
-                                    <td>8,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>20억원 이상</td>
-                                    <td>40억원 미만</td>
-                                    <td>7,000,000</td>
-                                    <td>7,000,000</td>
-                                    <td>14,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>40억원 이상</td>
-                                    <td>60억원 미만</td>
-                                    <td>11,000,000</td>
-                                    <td>11,000,000</td>
-                                    <td>22,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>60억원 이상</td>
-                                    <td>80억원 미만</td>
-                                    <td>16,000,000</td>
-                                    <td>16,000,000</td>
-                                    <td>32,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>80억원 이상</td>
-                                    <td>100억원 미만</td>
-                                    <td>22,000,000</td>
-                                    <td>22,000,000</td>
-                                    <td>44,000,000</td>
-                                </tr>
-                                <tr>
-                                    <td>100억원 이상</td>
-                                    <td>-</td>
-                                    <td class="center-text">협 의</td>
-                                    <td class="center-text">협 의</td>
-                                    <td class="center-text">협 의</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="note">
-                        ① 사전 컨설팅 및 조세감면, 세액공제 검토 및 적용시 50% ~ 200% 가산<br>
-                        ② 기장거래처 10% ~ 50% 경감<br>
-                        ③ 주식평가 및 금융자산사용처 소명시 100% ~ 200% 가산
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+document.getElementById('app').innerHTML = FEES.map(f => {
+  const opt = (a, names) => '<option value="0">적용 안 함</option>' + a.map((p, i) => `<option value="${p}">${names ? names[i] : p + '%'}</option>`).join('');
+  return `<section class="box" id="${f.id}"><h2>${f.name}</h2>
+  <div class="inputs">
+    <label class="main">${f.base} (원)<input inputmode="numeric" autocomplete="off" placeholder="예: 1,500,000,000"><small></small></label>
+    ${f.add.map(a => `<label>가산: ${a[0]}<select data-add>${opt(a[1], a[2])}</select></label>`).join('')}
+    <label>경감: 기장거래처<select data-cut>${opt(range(10, 50))}</select></label>
+  </div>
+  <div class="result" aria-live="polite"></div>
+  <div class="scroll"><table><caption>단위: 원, VAT 별도</caption>
+    <thead><tr><th colspan="2" rowspan="2">기준액 (${f.base})</th><th colspan="3">보수액</th></tr><tr><th>신고대리</th><th>조사대리</th><th>통합</th></tr></thead>
+    <tbody>${f.rows.map((r, i) => `<tr><td class="c">${i ? f.rows[i - 1][0] + '억원 이상' : '-'}</td><td class="c">${r[0]}억원 미만</td><td>${n(r[1])}</td><td>${n(r[2])}</td><td>${n(r[1] + r[2])}</td></tr>`).join('')}
+    <tr><td class="c">${f.rows[f.rows.length - 1][0]}억원 이상</td><td class="c">-</td><td class="c">협 의</td><td class="c">협 의</td><td class="c">협 의</td></tr></tbody></table></div>
+  <ul class="memo">${f.memo.map(m => `<li>${m}</li>`).join('')}</ul></section>`;
+}).join('');
 
-    <script>
-        function toggleTable(tableId) {
-            const tableContent = document.getElementById(tableId);
-            const header = tableContent.previousElementSibling;
-            
-            if (tableContent.classList.contains('hidden')) {
-                tableContent.classList.remove('hidden');
-                header.classList.remove('collapsed');
-            } else {
-                tableContent.classList.add('hidden');
-                header.classList.add('collapsed');
-            }
-        }
-
-        // 페이지 로드 시 모든 테이블을 기본적으로 숨김
-        document.addEventListener('DOMContentLoaded', function() {
-            // 모든 화면 크기에서 기본적으로 테이블을 숨김
-            const tableContents = document.querySelectorAll('.table-content');
-            const headers = document.querySelectorAll('h2');
-            
-            tableContents.forEach(content => content.classList.add('hidden'));
-            headers.forEach(header => header.classList.add('collapsed'));
-        });
-
-        // 화면 크기 변경 시 반응형 처리 (테이블 표시 상태 유지)
-        window.addEventListener('resize', function() {
-            // 화면 크기가 변경되어도 현재 상태를 유지
-        });
-    </script>
+FEES.forEach(f => {
+  const box = document.getElementById(f.id), inp = box.querySelector('input'), out = box.querySelector('.result');
+  function calc() {
+    const v = toNum(inp.value); inp.value = v ? n(v) : '';
+    box.querySelector('.main small').textContent = v ? korean(v) : '';
+    const i = v ? findRow(f, v) : -1;
+    box.querySelectorAll('tbody tr').forEach((tr, k) => tr.classList.toggle('on', k === i));
+    if (!v) { out.innerHTML = `<p>${f.base}을 넣으면 보수가 여기에 나옵니다.</p>`; return; }
+    if (i === f.rows.length) { out.innerHTML = '<p><b>100억원 이상은 협의 대상입니다.</b></p>'; return; }
+    const add = [...box.querySelectorAll('[data-add]')].reduce((s, x) => s + Number(x.value), 0), cut = Number(box.querySelector('[data-cut]').value);
+    const a = fee(f.rows[i][1], add, cut), b = fee(f.rows[i][2], add, cut);
+    const cell = (t, x) => `<div><span>${t}</span><b>${n(x)}원</b><small>VAT 포함 ${n(Math.round(x * 1.1))}원</small></div>`;
+    out.innerHTML = `<div class="fees">${cell('신고대리', a)}${cell('조사대리', b)}${cell('통합', a + b)}</div>` +
+      `<p>${add || cut ? `표 금액에 가산 ${add}%를 더한 뒤 경감 ${cut}%를 적용했습니다.` : '가산·경감 없이 표 금액 그대로입니다.'}</p>`;
+  }
+  box.addEventListener('input', calc); calc();
+});
+</script>
 </body>
-</html> 
+</html>

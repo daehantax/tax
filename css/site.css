@@ -1,7 +1,7 @@
 /*
  * 사이트 공통 디자인 — 2026.12 정리 (daehantax.github.io/property 와 같은 원칙)
  * 원칙: 색은 남색 한 가지(강조) + 회색 단계, 선은 얇게, 여백은 넉넉하게.
- * 모든 페이지가 이 파일을 불러옵니다. 상단 메뉴(.dhn)는 js/site-nav.js 가 그립니다.
+ * 모든 페이지가 이 파일을 불러옵니다. 메뉴(.dhn)는 js/site-nav.js 가 그립니다.
  */
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 
@@ -20,60 +20,51 @@
   button, input, select, textarea { font-family: inherit; }
 }
 
-/* ── 상단 메뉴: 흰 바탕 · 1단 분야(밑줄 탭) · 2단 도구(알약 버튼) ── */
+/* ── 메뉴: PC는 왼쪽 세로 고정, 좁은 화면(1159px 이하)은 위쪽 「메뉴」 버튼 ── */
+:root { --dhn-w: 232px; }
 .dhn {
-  all: initial; display: block; box-sizing: border-box; width: 100%; position: absolute; top: 0; left: 0;
-  font-family: var(--dh-font); font-size: 16px; line-height: 1.6; letter-spacing: -0.01em;
-  background: #fff; color: var(--ink); padding: 0 28px; border-bottom: 1px solid var(--line);
-  z-index: 5; text-align: left;
+  all: initial; display: block; box-sizing: border-box; position: fixed; top: 0; left: 0; bottom: 0; width: var(--dhn-w);
+  overflow-y: auto; overscroll-behavior: contain; padding: 0 12px 20px;
+  font-family: var(--dh-font); font-size: 15px; line-height: 1.5; letter-spacing: -0.01em; text-align: left;
+  background: #fff; color: var(--ink); border-right: 1px solid var(--line); z-index: 50;
 }
 .dhn *, .dhn *::before, .dhn *::after { box-sizing: border-box; }
 .dhn a, .dhn a:hover, .dhn a:visited { text-decoration: none; }
+.dhn a:focus-visible, .dhn button:focus-visible { outline: 3px solid rgba(26, 82, 118, .3); outline-offset: -2px; }
 .dhn-top { display: flex; align-items: center; justify-content: space-between; }
-.dhn-brand {
-  font-size: 18px; font-weight: 800; padding: 16px 0 8px; display: flex; align-items: baseline; gap: 10px;
-  color: var(--ink); letter-spacing: -0.02em;
-}
-.dhn-brand small { font-weight: 400; color: var(--ink-3); font-size: 13px; }
+.dhn-brand { display: block; font-size: 18px; font-weight: 800; line-height: 1.35; padding: 22px 12px 16px; color: var(--ink); letter-spacing: -0.02em; }
+.dhn-brand small { display: block; font-weight: 400; color: var(--ink-3); font-size: 13px; }
 .dhn-toggle { display: none; }
-.dhn-groups { display: flex; gap: 2px; flex-wrap: wrap; align-items: flex-end; margin: 0 -12px; }
+.dhn-groups { display: flex; flex-direction: column; gap: 2px; }
 .dhn-group {
-  display: inline-flex; align-items: center; gap: 5px; padding: 10px 12px 11px; cursor: pointer;
-  color: var(--ink-2); font-size: 15.5px; font-weight: 700; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-radius: 9px; cursor: pointer;
+  color: var(--ink-2); font-size: 15.5px; font-weight: 700;
 }
-.dhn-group:hover { color: var(--navy); }
-.dhn-group.on { color: var(--navy); border-bottom-color: var(--navy); }
+.dhn-group:hover { background: var(--tint); color: var(--navy); }
+.dhn-group.on { color: var(--navy); background: var(--tint); }
 .dhn-group i {
   width: 11px; height: 12px; display: inline-block; opacity: .45;
   background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 24'%3E%3Cpath d='M5 10V7a6 6 0 0 1 12 0v3' fill='none' stroke='%2347606f' stroke-width='2.6'/%3E%3Crect x='2' y='10' width='18' height='13' rx='3' fill='%2347606f'/%3E%3C/svg%3E");
 }
-.dhn-ext { margin-left: auto; font-weight: 400; font-size: 14px; color: var(--ink-3); }
-.dhn-tools {
-  display: flex; gap: 6px; flex-wrap: wrap; align-items: center; background: #fafbfc;
-  margin: 0 -28px; padding: 10px 28px; border-top: 1px solid var(--line);
-}
-.dhn-tool {
-  display: inline-block; padding: 6px 14px; border-radius: 999px; color: var(--ink-2);
-  font-size: 14px; font-weight: 600; line-height: 1.4;
-}
-.dhn-tool:hover { background: #eef2f6; color: var(--navy); }
-.dhn-tool.active { background: var(--navy); color: #fff; }
+.dhn-tools { display: flex; flex-direction: column; gap: 1px; padding: 2px 0 8px 10px; }
+.dhn-tool { display: block; padding: 7px 12px; border-radius: 8px; color: var(--ink-2); font-size: 14px; font-weight: 500; line-height: 1.4; word-break: keep-all; }
+.dhn-tool:hover { background: var(--tint); color: var(--navy); }
+.dhn-tool.active { background: var(--navy); color: #fff; font-weight: 700; }
+.dhn-ext { margin-top: 12px; font-weight: 400; font-size: 14px; color: var(--ink-3); }
 
-@media (max-width: 860px) {
-  .dhn { padding: 0 16px; }
+@media screen and (min-width: 1160px) { html.dh-has-nav { padding-left: var(--dhn-w); } }
+@media (max-width: 1159px) {
+  .dhn { position: absolute; bottom: auto; width: 100%; overflow: visible; padding: 0 16px; border-right: 0; border-bottom: 1px solid var(--line); }
   .dhn-toggle {
     display: inline-block; background: #fff; color: var(--ink-2); border: 1px solid var(--line);
-    border-radius: 9px; padding: 6px 12px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    border-radius: 9px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
   }
   .dhn-brand { font-size: 17px; padding: 13px 0; }
   .dhn-brand small { display: none; }
-  .dhn-groups, .dhn-tools { display: none; }
-  .dhn.open .dhn-groups { display: flex; margin: 0 -8px; padding-bottom: 6px; }
-  .dhn.open .dhn-tools { display: flex; margin: 0 -16px; padding: 10px 16px; }
-  .dhn-group { padding: 8px 8px 9px; font-size: 14.5px; }
-  .dhn-ext { margin-left: 0; }
+  .dhn-groups { display: none; }
+  .dhn.open .dhn-groups { display: flex; padding-bottom: 12px; }
 }
-@media screen { html.dh-has-nav { padding-top: var(--dhn-h, 100px); } }
+@media screen and (max-width: 1159px) { html.dh-has-nav { padding-top: var(--dhn-h, 60px); } }
 @media print { .dhn { display: none !important; } }
 
 /* ── 홈·분야 화면에서 쓰는 카드 묶음 ── */

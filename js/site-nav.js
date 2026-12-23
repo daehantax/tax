@@ -1,8 +1,8 @@
 /* ===========================================================
-   모든 페이지 공통 상단 메뉴
+   모든 페이지 공통 메뉴 (PC: 왼쪽 세로 / 좁은 화면: 위쪽 「메뉴」 버튼)
    - 각 페이지에서 <script src="(상대경로)/js/site-menu.js"> 다음에
-     <script src="(상대경로)/js/site-nav.js"> 를 넣으면 맨 위에 메뉴가 생깁니다.
-   - 1단: 분야(회계와세무·경영…)  2단: 지금 분야의 도구 목록
+     <script src="(상대경로)/js/site-nav.js"> 를 넣으면 메뉴가 생깁니다.
+   - 분야(회계와세무·경영…)를 세로로 늘어놓고, 지금 분야 아래에 도구 목록을 펼칩니다.
    - 잠긴 분야(대한세무법인·내부결재문서)는 홈 화면에서 비밀번호를 확인합니다.
    =========================================================== */
 (function () {
@@ -42,17 +42,16 @@
     var showTools = active && (!active.locked || !isHome || window.DH_UNLOCKED && window.DH_UNLOCKED[active.key]);
     var h = '<div class="dhn-top"><a class="dhn-brand" href="' + ROOT + 'index.html">대한세무법인 <small>세무 도구</small></a>' +
       '<button type="button" class="dhn-toggle" aria-expanded="false">메뉴</button></div>';
+    var tools = !showTools ? '' : '<div class="dhn-tools">' + active.items.map(function (it) {
+      var ext = isExt(it.href);
+      return '<a class="dhn-tool' + (it.href === rel ? ' active' : '') + '" href="' + url(it.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(it.t) + (ext ? ' ↗' : '') + '</a>';
+    }).join('') + '</div>';
     h += '<div class="dhn-groups">' + MENU.map(function (g) {
-      return '<a class="dhn-group' + (g.key === activeKey ? ' on' : '') + '" href="' + ROOT + 'index.html#' + g.key + '">' + esc(g.name) + (g.locked ? '<i aria-label="직원 전용"></i>' : '') + '</a>';
+      var on = g.key === activeKey;
+      return '<a class="dhn-group' + (on ? ' on' : '') + '" href="' + ROOT + 'index.html#' + g.key + '">' + esc(g.name) + (g.locked ? '<i aria-label="직원 전용"></i>' : '') + '</a>' + (on ? tools : '');
     }).join('');
     if (window.DH_EXTERNAL) h += '<a class="dhn-group dhn-ext" href="' + window.DH_EXTERNAL.href + '" target="_blank" rel="noopener">' + esc(window.DH_EXTERNAL.name) + ' ↗</a>';
     h += '</div>';
-    if (showTools) {
-      h += '<div class="dhn-tools">' + active.items.map(function (it) {
-        var ext = isExt(it.href);
-        return '<a class="dhn-tool' + (it.href === rel ? ' active' : '') + '" href="' + url(it.href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(it.t) + (ext ? ' ↗' : '') + '</a>';
-      }).join('') + '</div>';
-    }
     nav.innerHTML = h;
     nav.querySelector('.dhn-toggle').addEventListener('click', function () {
       var open = nav.classList.toggle('open');
@@ -62,9 +61,11 @@
   }
   render();
 
-  // 메뉴는 페이지 맨 위에 "띄워서" 놓고, 그 높이만큼 페이지 전체를 아래로 밉니다.
-  // (페이지마다 body 배치 방식이 달라도 메뉴가 항상 화면 폭 전체로 맨 위에 오게 하기 위함)
+  // PC에서는 css/site.css 가 왼쪽에 고정합니다.
+  // 좁은 화면에서는 페이지 맨 위에 띄워서 놓고, 그 높이만큼 페이지 전체를 아래로 밉니다.
+  var wide = window.matchMedia('(min-width: 1160px)');
   function place() {
+    if (wide.matches) { nav.removeAttribute('style'); return; }
     nav.style.width = document.documentElement.clientWidth + 'px';
     nav.style.top = '0px'; nav.style.left = '0px';
     var r = nav.getBoundingClientRect();
