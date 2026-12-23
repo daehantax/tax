@@ -1,0 +1,62 @@
+/* 법인설립 의뢰서 (고객용 index.html · 직원용 review.html 공통) */
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+.head h1 { margin: 0; font-size: 26px; letter-spacing: -.03em; }
+.head p { margin: 6px 0 18px; color: var(--ink-2); }
+.head .brand { margin: 0 0 2px; color: var(--navy); font-weight: 700; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 18px; margin: 0 0 16px; }
+.card h2 { margin: 0 0 14px; font-size: 18px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.f { display: block; margin: 0 0 14px; min-width: 0; }
+.f.wide { grid-column: 1 / -1; }
+.f > span { display: block; font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+.f > span b { color: #b3372b; }
+input:not([type=checkbox]):not([type=file]), select, textarea { width: 100%; min-width: 0; padding: 11px 12px; font-size: 16px; line-height: 1.5; color: var(--ink); background: #fff; border: 1px solid #c5ced7; border-radius: 9px; }
+textarea { resize: vertical; display: block; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid rgba(26,82,118,.3); outline-offset: 1px; }
+.help { font-size: 14px; color: var(--ink-2); margin: 5px 0 12px; }
+.f .help { display: block; margin: 5px 0 0; font-weight: 400; }
+.person { border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 2px; margin-bottom: 12px; }
+.person .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.person .calc { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+.sum { padding: 12px 14px; background: var(--tint); border-radius: 9px; font-weight: 700; margin: 14px 0 0; }
+.sum.bad, .note.warn { background: #fff6e8; color: #7a4a00; }
+.note { padding: 14px; border-radius: 10px; margin: 0 0 16px; }
+.note p, .note ul { margin: 0 0 8px; }
+.note ul { padding-left: 20px; }
+.agree { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; font-weight: 700; }
+.agree input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; }
+.terms { font-size: 14px; color: var(--ink-2); background: var(--tint); border-radius: 9px; padding: 12px 14px; margin: 0 0 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border: 1px solid var(--navy); border-radius: 10px; background: #fff; color: var(--navy); font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn.main { background: var(--navy); color: #fff; }
+.btn:disabled { opacity: .55; cursor: default; }
+.link { border: 0; background: none; color: var(--ink-2); text-decoration: underline; font-size: 14px; padding: 8px; cursor: pointer; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row input { flex: 1 1 240px; width: auto !important; }
+.done { font-weight: 700; margin: 16px 0 10px; }
+.preview img { display: block; width: 100%; border: 1px solid var(--line); margin-top: 12px; }
+.foot { text-align: center; font-size: 14px; color: var(--ink-2); }
+.checks { list-style: none; margin: 0; padding: 0; }
+.checks li { padding: 11px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 52px 1fr; gap: 10px; }
+.checks li:first-child { border-top: 0; }
+.checks em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--ink-2); padding-top: 2px; }
+.checks .no em { color: #a35c00; }
+.checks b { display: block; }
+.checks span { font-size: 14.5px; color: var(--ink-2); }
+.editbox { margin-bottom: 16px; }
+.editbox summary { cursor: pointer; font-weight: 700; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } #finish .row .btn { flex: 1 1 100%; } }
+
+/* PDF로 바뀌는 A4 종이 (화면 밖에서 그린 뒤 그림으로 바꿈) */
+#paper { position: absolute; left: -10000px; top: 0; }
+.a4 { width: 794px; height: 1123px; background: #fff; color: #111; padding: 52px 54px; position: relative; font-size: 14px; line-height: 1.5; overflow: hidden; }
+.a4 .title { text-align: center; font-size: 27px; font-weight: 700; padding-bottom: 6px; }
+.a4 .meta { text-align: right; font-size: 13px; color: #444; padding-bottom: 6px; }
+.a4 .sec { font-size: 16px; font-weight: 700; color: #1a5276; padding: 14px 0 7px; border-bottom: 2px solid #1a5276; }
+.a4 .r { display: flex; border-bottom: 1px solid #ccd4db; }
+.a4 .r > div { padding: 6px 8px; flex: 1 1 0; min-width: 0; white-space: pre-wrap; }
+.a4 .r > .k { flex: 0 0 128px; background: #f1f5f8; font-weight: 700; }
+.a4 .r.hd > div { background: #f1f5f8; font-weight: 700; }
+.a4 .num { text-align: right; }
+.a4 .pg { position: absolute; bottom: 24px; left: 54px; right: 54px; text-align: center; font-size: 12px; color: #555; }

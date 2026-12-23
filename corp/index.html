@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>법인설립 의뢰서 | 대한세무법인</title>
+<meta property="og:title" content="법인설립 의뢰서 작성">
+<meta property="og:description" content="시간 나실 때 작성하시고 PDF로 보내 주세요. 대한세무법인">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="corp.css">
+</head>
+<!-- 고객용 화면: 상단 메뉴(site-nav.js)를 일부러 넣지 않았습니다. -->
+<body data-mode="client">
+<main class="wrap">
+  <header class="head">
+    <p class="brand">대한세무법인</p>
+    <h1>법인설립 의뢰서</h1>
+    <p>아는 것부터 적어 주세요. 쓰던 내용은 이 기기에 자동으로 저장되어 나중에 이어서 쓸 수 있습니다.</p>
+  </header>
+  <div id="kakao" class="note warn" hidden>
+    <p>카카오톡 안에서는 PDF 저장이 안 될 수 있습니다. 작성 전에 인터넷 앱으로 열어 주세요.</p>
+    <a id="kakaoOpen" class="btn">인터넷 앱으로 열기</a>
+  </div>
+  <form id="form" novalidate autocomplete="off"></form>
+  <section class="card" id="finish">
+    <h2>PDF 만들어 보내기</h2>
+    <div id="errors" class="note warn" role="alert" hidden></div>
+    <button type="button" class="btn main" id="make">PDF 만들기</button>
+    <div id="result" hidden>
+      <p class="done" role="status">PDF가 만들어졌습니다. 아래 버튼으로 담당 세무사에게 보내 주세요.</p>
+      <div class="row">
+        <button type="button" class="btn main" id="share">카카오톡 등으로 보내기</button>
+        <a class="btn" id="save">PDF 저장</a>
+      </div>
+      <p class="help" id="shareHelp"></p>
+      <div id="preview" class="preview"></div>
+    </div>
+  </section>
+  <p class="foot">입력한 내용은 이 기기에만 저장되며, 직접 보내기 전에는 아무에게도 전송되지 않습니다.<br>
+    <button type="button" class="link" id="clear">이 기기에 저장된 내용 지우기</button></p>
+</main>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="check.js"></script>
+<script src="corp.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>법인설립 의뢰서 검토 | 대한세무법인</title>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="corp.css">
+</head>
+<body data-mode="review">
+<script src="../js/site-menu.js"></script>
+<script src="../js/site-nav.js"></script>
+<main class="wrap">
+  <header class="head">
+    <h1>법인설립 의뢰서 검토</h1>
+    <p>고객에게 링크를 보내고, 받은 PDF를 검토한 뒤 법무사에게 전달합니다.</p>
+  </header>
+  <section class="card">
+    <h2>1. 고객에게 링크 보내기</h2>
+    <div class="row"><input id="link" readonly aria-label="고객용 링크"><button type="button" class="btn" id="copyLink">안내 문구와 함께 복사</button></div>
+  </section>
+  <section class="card">
+    <h2>2. 받은 PDF 불러오기</h2>
+    <input type="file" id="load" accept="application/pdf,.pdf" aria-label="고객이 보낸 PDF">
+    <p class="help" id="loadMsg" role="status">고객이 보낸 PDF를 선택하면 내용이 아래에 채워집니다. 파일은 이 컴퓨터 안에서만 읽습니다.</p>
+  </section>
+  <section class="card">
+    <h2>3. 검토할 점</h2>
+    <ul id="checks" class="checks"></ul>
+    <p class="help">입력값으로 자동 점검한 참고용 결과입니다. 최종 판단은 담당 세무사가 합니다.</p>
+  </section>
+  <details class="editbox"><summary>고객이 쓴 내용 보기·고치기</summary>
+    <form id="form" novalidate autocomplete="off"></form>
+  </details>
+  <section class="card" id="finish">
+    <h2>4. 법무사에게 전달</h2>
+    <label class="f"><span>법무사 전달사항 (PDF와 안내 문구에 함께 들어갑니다)</span><textarea id="staffNote" rows="3" maxlength="1000"></textarea></label>
+    <label class="f"><span>안내 문구</span><textarea id="msg" rows="12" readonly></textarea></label>
+    <div id="errors" class="note warn" role="alert" hidden></div>
+    <div class="row"><button type="button" class="btn" id="copyMsg">안내 문구 복사</button>
+    <button type="button" class="btn main" id="make">검토본 PDF 만들기</button></div>
+    <div id="result" hidden>
+      <p class="done" role="status">검토본 PDF가 만들어졌습니다.</p>
+      <div class="row"><button type="button" class="btn main" id="share">카카오톡 등으로 보내기</button><a class="btn" id="save">PDF 저장</a></div>
+      <p class="help" id="shareHelp"></p>
+      <div id="preview" class="preview"></div>
+    </div>
+  </section>
+</main>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="check.js"></script>
+<script src="corp.js"></script>
+</body>
+</html>
