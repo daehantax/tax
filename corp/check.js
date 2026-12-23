@@ -42,10 +42,8 @@
       ? '본인·친족 합계 또는 1인 지분이 ' + pct(over, total) + '%로 50%를 넘습니다. 제2차 납세의무 대상이 될 수 있고, 설립 후 지분이 늘면 간주취득세를 확인해야 합니다.'
       : '본인·친족 합계 ' + pct(kin, total) + '%로 50% 이하입니다.');
 
-    add(d.fund === '예', '주식 대금과 명의', d.fund === '예' ? '모든 주주가 본인 돈으로 낸다고 답했습니다.'
-      : '답변: ' + (d.fund || '없음') + '. 명의신탁 증여의제, 자금 증여 여부를 확인하세요.');
-    if (hs.some(function (h) { return h.rel === '자녀'; }) || d.minor === '있음') add(false, '자녀·미성년·외국인 주주',
-      '자녀 주주는 자금출처와 증여세 신고, 미성년자는 법정대리인 서류, 외국인은 외국인투자 신고를 확인하세요.');
+    add(false, '주식 대금과 명의', '양식에서는 묻지 않습니다. 주주가 각자 본인 돈으로 내는지(명의신탁·증여), 미성년자나 외국인 주주가 있는지 고객에게 확인하세요.');
+    if (hs.some(function (h) { return h.rel === '자녀'; })) add(false, '자녀 주주', '자금출처와 증여세 신고를 확인하세요. 미성년자면 법정대리인 서류도 필요합니다.');
 
     var names = hs.map(function (h) { return h.name.replace(/\s/g, ''); });
     var free = of.filter(function (o) { return names.indexOf(o.name.replace(/\s/g, '')) < 0; });

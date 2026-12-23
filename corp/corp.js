@@ -11,7 +11,8 @@
   var SIDO = ['서울', '경기', '인천', '부산', '대구', '광주', '대전', '울산', '세종', '강원', '충북', '충남', '전북', '전남', '경북', '경남', '제주'];
   var REL = C.KIN.concat(['친족 아님', '법인 주주']), ROLE = ['대표이사', '사내이사', '기타비상무이사', '사외이사', '감사'];
   var FIELDS = ['who', 'tel', 'email', 'name1', 'name2', 'name3', 'eng', 'purpose', 'permit', 'convert', 'sido', 'addr', 'lease', 'leaseName',
-    'hope', 'fiscal', 'capital', 'par', 'fund', 'minor', 'memo'];
+    'hope', 'fiscal', 'capital', 'par', 'memo'];
+  var TEL = 'type="tel" inputmode="tel" data-tel', MAIL = 'type="email" inputmode="email" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false"';
   var AGREE = ['agree1', 'agree2', 'agree3'];
   var form = $('form'), pdfUrl = '', pdfFile = null, uid = 0;
 
@@ -23,7 +24,7 @@
 
   form.innerHTML =
     '<section class="card"><h2>신청하시는 분</h2><div class="grid">' +
-      f('이름', inp('who'), { req: 1 }) + f('연락처', inp('tel', '010-0000-0000', 'type="tel"'), { req: 1 }) + f('이메일', inp('email', '', 'type="email"'), { wide: 1 }) +
+      f('이름', inp('who'), { req: 1 }) + f('연락처', inp('tel', '010-0000-0000', TEL), { req: 1 }) + f('이메일', inp('email', 'name@example.com', MAIL), { wide: 1 }) +
     '</div></section>' +
     '<section class="card"><h2>회사</h2><div class="grid">' +
       f('상호 1순위', inp('name1', '예: 주식회사 한빛'), { req: 1, wide: 1, help: '같은 시·군에 같은 이름의 회사가 있으면 쓸 수 없습니다. 2·3순위도 적어 주시면 빨라집니다.' }) +
@@ -33,17 +34,14 @@
       f('지금 하는 개인사업을 법인으로 바꾸나요?', sel('convert', ['아니요', '예'], '선택')) +
       f('본점 시·도', sel('sido', SIDO, '선택'), { req: 1 }) + f('나머지 주소', inp('addr', '예: 성남시 분당구 …'), { req: 1, help: '아직 정하지 않았으면 시·군·구까지만 적어 주세요.' }) +
       f('사업장', sel('lease', ['임대 계약 완료', '임대 예정', '본인 소유', '아직 못 정함'], '선택')) +
-      f('임대차계약 명의', sel('leaseName', ['법인 명의로 할 예정', '개인 명의로 계약함', '해당 없음', '잘 모름'], '선택')) +
-      f('설립 희망일', '<input name="hope" type="date">') + f('결산월', sel('fiscal', ['12월', '3월', '6월', '9월', '기타(메모에 작성)']), { help: '보통 12월입니다.' }) +
+      f('임대차계약 명의 (반드시 법인 명의로 해야 함)', sel('leaseName', ['법인 명의로 할 예정', '개인 명의로 계약함', '해당 없음', '잘 모름'], '선택')) +
+      f('설립 희망일', '<input name="hope" type="date">') + f('결산월', '<input name="fiscal" value="12월" readonly>') +
     '</div></section>' +
     '<section class="card"><h2>자본금과 주주</h2><div class="grid">' +
       f('자본금 (원)', inp('capital', '예: 10,000,000', 'inputmode="numeric" data-num'), { req: 1 }) +
       f('1주 금액', sel('par', ['100원', '500원', '1,000원', '5,000원', '10,000원']), { req: 1, help: '잘 모르시면 그대로 두세요.' }) +
-      '</div><p class="help" id="total"></p><div id="holders"></div><button type="button" class="btn" data-add="holders">주주 추가</button><p class="sum" id="sum"></p>' +
-      '<div class="grid" style="margin-top:16px">' +
-      f('모든 주주가 본인 돈으로 주식 대금을 내나요?', sel('fund', ['예', '아니요', '잘 모름'], '선택')) +
-      f('미성년자나 외국인 주주가 있나요?', sel('minor', ['없음', '있음'], '선택')) +
-    '</div></section>' +
+      '</div><p class="help" id="total"></p><div id="holders"></div><button type="button" class="btn" data-add="holders">주주 추가</button><p class="help" style="margin-top:10px"><b>미성년자나 외국인 주주가 있으면 세무사님과 상의하세요.</b></p><p class="sum" id="sum"></p>' +
+    '</section>' +
     '<section class="card"><h2>임원</h2><p class="help">대표이사 1명은 꼭 필요합니다. 주식이 없는 이사나 감사가 1명 있으면 설립 절차가 간단해집니다.</p>' +
       '<div id="officers"></div><button type="button" class="btn" data-add="officers">임원 추가</button></section>' +
     '<section class="card"><h2>그 밖에 전할 말</h2>' + f('메모', '<textarea name="memo" rows="3" maxlength="1000"></textarea>', { help: '주민등록번호는 적지 마세요. 필요한 서류는 법무사가 따로 안내합니다.' }) + '</section>' +
@@ -60,9 +58,10 @@
     el.className = 'person';
     el.innerHTML = '<div class="top"><b>' + (H ? '주주' : '임원') + ' <i style="font-style:normal"></i></b><button type="button" class="link" data-del>삭제</button></div><div class="grid">' +
       (H ? f('이름', inp('h_name' + id, '', 'data-k="name"')) + f('신청인과의 관계', '<select name="h_rel' + id + '" data-k="rel">' + opts(REL, '선택') + '</select>') +
+           f('연락처', inp('h_tel' + id, '', 'data-k="tel" ' + TEL)) + f('이메일', inp('h_email' + id, '', 'data-k="email" ' + MAIL)) +
            f('주식수', inp('h_qty' + id, '', 'data-k="qty" inputmode="numeric" data-num'), { wide: 1 }) + '</div><p class="calc"></p>'
          : f('직책', '<select name="o_role' + id + '" data-k="role">' + opts(ROLE) + '</select>') + f('이름', inp('o_name' + id, '', 'data-k="name"')) +
-           f('연락처', inp('o_tel' + id, '', 'data-k="tel" type="tel"'), { wide: 1 }) + '</div>');
+           f('연락처', inp('o_tel' + id, '', 'data-k="tel" ' + TEL)) + f('이메일', inp('o_email' + id, '', 'data-k="email" ' + MAIL)) + '</div>');
     el.querySelectorAll('[data-k]').forEach(function (x) { if (v[x.dataset.k]) x.value = v[x.dataset.k]; });
     $(kind).appendChild(el);
   }
@@ -83,14 +82,46 @@
   function fill(d) {
     d = d && typeof d === 'object' ? d : {};
     FIELDS.forEach(function (n) { var e = form.elements[n]; e.value = str(d[n]); if (e.tagName === 'SELECT' && e.selectedIndex < 0) e.selectedIndex = 0; });
+    form.elements.fiscal.value = '12월'; // 결산월은 12월로 고정
     if (!d.par) form.elements.par.value = '5,000원';
     AGREE.forEach(function (n) { form.elements[n].checked = d[n] === true; });
     $('holders').innerHTML = ''; $('officers').innerHTML = '';
-    var h = list(d.holders, ['name', 'rel', 'qty']), o = list(d.officers, ['role', 'name', 'tel']);
+    var h = list(d.holders, ['name', 'rel', 'tel', 'email', 'qty']), o = list(d.officers, ['role', 'name', 'tel', 'email']);
     (h.length ? h : [{ rel: '본인' }]).forEach(function (x) { addPerson('holders', x); });
     (o.length ? o : [{ role: '대표이사' }]).forEach(function (x) { addPerson('officers', x); });
     if (REVIEW) $('staffNote').value = str(d.staffNote);
+    prev = applicant();
+    if (!REVIEW) linked().forEach(function (el) { // 신청인과 같은 사람이면 빈칸을 채움
+      var n = cell(el, 'name'); if (n.value && n.value !== prev.name) return;
+      ['name', 'tel', 'email'].forEach(function (k) { var c = cell(el, k); if (!c.value) c.value = prev[k]; });
+    });
     refresh();
+  }
+
+  /* ---------- 신청인 → 주주(본인)·대표이사 자동 채움 ----------
+     아직 신청인과 같은 값인 칸만 따라 바뀝니다. 고객이 직접 고친 칸은 그대로 둡니다. */
+  var prev = { name: '', tel: '', email: '' };
+  function applicant() { return { name: form.elements.who.value, tel: form.elements.tel.value, email: form.elements.email.value }; }
+  function cell(el, k) { return el.querySelector('[data-k="' + k + '"]'); }
+  function linked() {
+    var find = function (kind, k, v) { return [].filter.call($(kind).children, function (el) { return cell(el, k).value === v; })[0]; };
+    return [find('holders', 'rel', '본인'), find('officers', 'role', '대표이사')].filter(Boolean);
+  }
+  function follow() {
+    var now = applicant();
+    linked().forEach(function (el) {
+      if (cell(el, 'name').value !== prev.name) return; // 다른 사람으로 바꾼 줄
+      ['name', 'tel', 'email'].forEach(function (k) { var c = cell(el, k); if (c.value === prev[k]) c.value = now[k]; });
+    });
+    prev = now;
+  }
+  function phone(v) {
+    var n = v.replace(/\D/g, '').slice(0, 12);
+    if (/^1\d{3}/.test(n)) return n.replace(/^(\d{4})(\d+)/, '$1-$2');
+    var a = /^02/.test(n) ? 2 : /^050/.test(n) ? 4 : 3;
+    if (n.length <= a) return n;
+    var rest = n.slice(a), mid = rest.length > 7 ? rest.length - 4 : 3;
+    return n.slice(0, a) + '-' + rest.slice(0, mid) + (rest.length > mid ? '-' + rest.slice(mid) : '');
   }
 
   function refresh() {
@@ -152,9 +183,10 @@
     sec('자본금과 주주'); kv([['자본금', d.capital ? d.capital + '원' : ''], ['1주 금액', d.par]]); kv([['총 주식수', total ? total.toLocaleString() + '주' : '']]);
     tr(['주주 이름', '신청인과의 관계', '주식수', '지분율', '금액'], 1);
     d.holders.filter(function (h) { return h.name; }).forEach(function (h) { var q = C.num(h.qty); tr([h.name, h.rel, q.toLocaleString() + '주', C.pct(q, total) + '%', C.won(q * C.num(d.par))]); });
-    kv([['본인 자금 납입', d.fund], ['미성년·외국인', d.minor]]);
-    sec('임원'); tr(['직책', '이름', '연락처'], 1);
-    d.officers.filter(function (o) { return o.name; }).forEach(function (o) { tr([o.role, o.name, o.tel]); });
+    tr(['주주 이름', '연락처', '이메일'], 1);
+    d.holders.filter(function (h) { return h.name; }).forEach(function (h) { tr([h.name, h.tel, h.email]); });
+    sec('임원'); tr(['직책', '이름', '연락처', '이메일'], 1);
+    d.officers.filter(function (o) { return o.name; }).forEach(function (o) { tr([o.role, o.name, o.tel, o.email]); });
     if (d.memo) { sec('메모'); lines('메모', d.memo); }
     if (d.staffNote) { sec('세무법인 전달사항'); lines('전달사항', d.staffNote); }
     var y = function (v) { return v ? '동의함' : '확인 안 됨'; };
@@ -220,6 +252,14 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   form.addEventListener('input', function (e) {
     if ('num' in e.target.dataset) { var n = C.num(e.target.value); e.target.value = n ? n.toLocaleString('ko-KR') : ''; }
+    if ('tel' in e.target.dataset && e.target.selectionStart === e.target.value.length) e.target.value = phone(e.target.value);
+    if (['who', 'tel', 'email'].indexOf(e.target.name) >= 0) follow();
+    changed();
+  });
+  form.addEventListener('change', function (e) { // 다른 사람 이름으로 바꾸면 신청인의 연락처·이메일은 비움
+    var el = e.target.closest('.person'), now = applicant();
+    if (!el || e.target.dataset.k !== 'name' || e.target.value.trim() === now.name.trim()) return;
+    ['tel', 'email'].forEach(function (k) { var c = cell(el, k); if (c.value === now[k]) c.value = ''; });
     changed();
   });
   form.addEventListener('click', function (e) {
